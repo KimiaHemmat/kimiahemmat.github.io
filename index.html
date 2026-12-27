@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimia Hemmat — Control & ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Interactive Neural-Circuit Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="#" class="brand brand-shortcircuit">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M10 7V29M10 18L26 8M10 18L26 28" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="7" r="2.2" fill="#38BDF8"/>
+            <circle cx="10" cy="18" r="2.5" fill="#060A12" stroke="#38BDF8" stroke-width="1.8"/>
+            <circle cx="10" cy="29" r="2.2" fill="#38BDF8"/>
+            <circle cx="26" cy="8" r="2.2" fill="#2563EB"/>
+            <circle cx="26" cy="28" r="2.2" fill="#2563EB"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Kimia Hemmat</strong>
+          <span class="resistance-wrap">
+            <small>RESISTANCE IS FUTILE</small>
+            <svg class="resistor-svg" viewBox="0 0 110 16" fill="none">
+              <path class="resistor-path" d="M0 8 H28 L33 3 L40 13 L47 3 L54 13 L61 3 L68 13 L73 8 H110" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
+              <path class="short-wire" d="M24 8 C35 -1, 75 -1, 86 8" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+              <circle class="spark-dot" cx="55" cy="8" r="2.5" fill="#E0F2FE"/>
+            </svg>
+          </span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects"><span>01</span> PROJECTS</a>
+        <a href="#skills"><span>02</span> SKILLS</a>
+        <a href="#timeline"><span>03</span> TIMELINE</a>
+        <a href="#contact"><span>04</span> CONTACT</a>
+      </div>
+
+      <a href="CV_Kimia_Hemmat.pdf" download class="btn-cv-nav">↓ CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="pill-badge">
+        <span class="dot"></span>
+        AUTOMATION &amp; CONTROL &middot; ML RESEARCH
+      </div>
+
+      <h1>
+        Closing the loop<br />
+        between <span class="gradient-blue">control</span><br />
+        and learning.
+      </h1>
+
+      <p class="hero-subtitle">
+        I'm <strong>Kimia Hemmat</strong> — an Automation &amp; Control Engineer and Machine Learning Researcher building systems that stay stable, precise, and adaptive, where feedback control meets learned models.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore Projects ↘</a>
+        <a href="CV_Kimia_Hemmat.pdf" download class="btn-secondary">↓ Download CV</a>
+      </div>
+
+      <!-- FIG 01 Closed Loop Interactive Card -->
+      <div class="glass-card diagram-card">
+        <div class="card-header-mono">
+          <span>FIG. 01 — CLOSED LOOP</span>
+          <span class="live-indicator"><span class="dot"></span> LIVE</span>
+        </div>
+
+        <svg class="loop-svg" viewBox="0 0 760 210" fill="none">
+          <defs>
+            <linearGradient id="sigGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M55 95 H135" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M185 95 H255" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M405 95 H475" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M625 95 H705" stroke="#38BDF8" stroke-width="1.8"/>
+
+          <path d="M665 95 V172 H160 V120" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.85"/>
+          <circle cx="665" cy="95" r="4.5" fill="#38BDF8"/>
+
+          <circle r="3.5" fill="#E0F2FE">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path="M55,95 H705"/>
+          </circle>
+          <circle r="3" fill="#38BDF8">
+            <animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M665,95 V172 H160 V120"/>
+          </circle>
+
+          <circle cx="160" cy="95" r="24" fill="#0B1220" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M151 95 H169 M160 86 V104" stroke="#E2E8F0" stroke-width="1.8"/>
+          <text x="142" y="132" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">−</text>
+
+          <polygon points="135,95 127,90 127,100" fill="#38BDF8"/>
+          <polygon points="255,95 247,90 247,100" fill="#38BDF8"/>
+          <polygon points="475,95 467,90 467,100" fill="#38BDF8"/>
+          <polygon points="705,95 697,90 697,100" fill="#38BDF8"/>
+          <polygon points="160,120 155,128 165,128" fill="#2563EB"/>
+
+          <rect x="255" y="50" width="150" height="90" rx="12" fill="#0A1324" stroke="#38BDF8" stroke-width="1.6"/>
+          <line x1="288" y1="74" x2="330" y2="95" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/>
+          <line x1="288" y1="116" x2="330" y2="95" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/>
+          <line x1="330" y1="95" x2="372" y2="74" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/>
+          <line x1="330" y1="95" x2="372" y2="116" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="288" cy="74" r="4" fill="#38BDF8"/>
+          <circle cx="288" cy="116" r="4" fill="#38BDF8"/>
+          <circle cx="330" cy="95" r="5" fill="#2563EB" stroke="#E0F2FE" stroke-width="1.2"/>
+          <circle cx="372" cy="74" r="4" fill="#38BDF8"/>
+          <circle cx="372" cy="116" r="4" fill="#38BDF8"/>
+
+          <rect x="475" y="50" width="150" height="90" rx="12" fill="#0A1324" stroke="#38BDF8" stroke-width="1.6"/>
+          <path d="M498 98 C518 48, 540 48, 550 95 C560 142, 582 142, 602 92" stroke="url(#sigGrad)" stroke-width="2.2" fill="none"/>
+
+          <text x="65" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">r(t)</text>
+          <text x="205" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">e</text>
+          <text x="424" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">u(t)</text>
+          <text x="662" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">y(t)</text>
+          <text x="278" y="160" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">NN &middot; controller</text>
+          <text x="530" y="160" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">plant</text>
+          <text x="380" y="195" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">feedback</text>
+        </svg>
+
+        <div class="equations-row">
+          <div class="eq-pill">ẋ = f(x, u)</div>
+          <div class="eq-pill">V̇(x) &lt; 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Divider -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>Nonlinear Control</span><span class="sep">—| |—</span>
+        <span>Signal Processing</span><span class="sep">—| |—</span>
+        <span>Machine Learning</span><span class="sep">—| |—</span>
+        <span>System Identification</span><span class="sep">—| |—</span>
+        <span>Bayesian Optimization</span><span class="sep">—| |—</span>
+        <span>Nonlinear Control</span><span class="sep">—| |—</span>
+        <span>Signal Processing</span><span class="sep">—| |—</span>
+        <span>Machine Learning</span><span class="sep">—| |—</span>
+        <span>System Identification</span><span class="sep">—| |—</span>
+      </div>
+    </div>
+
+    <!-- 01 Projects -->
+    <section id="projects" class="section container">
+      <div class="section-label"><span>01</span> &mdash; FEATURED PROJECTS</div>
+      <h2 class="section-title">Selected work.</h2>
+      <p class="section-desc">Two threads of research — stability-aware control benchmarked against learning, and clean signals as the ground truth behind every model.</p>
+
+      <article class="glass-card project-card">
+        <div class="project-top">
+          <span class="mono-tag">P.01</span>
+          <span class="mono-badge">FEATURED</span>
+        </div>
+        <div class="project-header">
+          <div>
+            <h3>Nonlinear Control &amp; ML Benchmark</h3>
+            <p>A reproducible Python benchmark putting manually tuned and Bayesian-optimized PID controllers (Optuna TPE) alongside Polynomial Ridge, SVR, MLP (PyTorch), Random Forest, and GPR on an RK4-simulated nonlinear pendulum.</p>
+          </div>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>MATLAB</span>
+            <span>Nonlinear Control</span>
+            <span>ML</span>
+          </div>
+        </div>
+        <div class="interactive-frame">
+          <div class="frame-labels">
+            <span>ẍ − μ(1 − x²)ẋ + x = 0</span>
+            <span class="hint">CLICK TO SEED</span>
+          </div>
+          <canvas id="phase-canvas"></canvas>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/KimiaHemmat/smart-non-linear-controller" target="_blank" rel="noopener" class="text-link">View Repository on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="glass-card project-card">
+        <div class="project-top">
+          <span class="mono-tag">P.02</span>
+          <span class="mono-badge">FEATURED</span>
+        </div>
+        <div class="project-header">
+          <div>
+            <h3>Signal Processing &amp; MEMS-TEG Analysis</h3>
+            <p>Filtering, spectral analysis (FFT &amp; PSD), and feature extraction pipelines in MATLAB turning noisy oscilloscope voltage and vibration measurements into clean, model-ready signals.</p>
+          </div>
+          <div class="tech-tags">
+            <span>MATLAB</span>
+            <span>FFT / PSD</span>
+            <span>Signal Processing</span>
+          </div>
+        </div>
+        <div class="interactive-frame">
+          <div class="frame-labels">
+            <span class="legend-raw">— RAW</span>
+            <span class="legend-filt">— FILTERED</span>
+          </div>
+          <canvas id="signal-canvas"></canvas>
+        </div>
+      </article>
+
+      <div class="bento-two">
+        <div class="glass-card focus-list">
+          <div class="focus-item"><span>Automation &amp; Control</span><span class="mono-num">01</span></div>
+          <div class="focus-item"><span>Machine Learning</span><span class="mono-num">02</span></div>
+          <div class="focus-item"><span>Signal Processing</span><span class="mono-num">03</span></div>
+        </div>
+        <a href="https://github.com/KimiaHemmat" target="_blank" rel="noopener" class="glass-card repo-cta">
+          <div>
+            <span class="mono-tag">REPOSITORIES</span>
+            <h3>All code, open.</h3>
+            <p class="mono-sub">github.com/KimiaHemmat</p>
+          </div>
+          <span class="circle-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 Skills -->
+    <section id="skills" class="section container">
+      <div class="section-label"><span>02</span> &mdash; SKILLS</div>
+      <h2 class="section-title">The toolchain.</h2>
+
+      <div class="skills-grid">
+        <div class="skill-col">
+          <div class="skill-head"><span>01</span><span class="skill-icon">&lt;/&gt;</span></div>
+          <h4>Python</h4>
+          <p>PyTorch &middot; Optuna &middot; NumPy/SciPy</p>
+        </div>
+        <div class="skill-col">
+          <div class="skill-head"><span>02</span><span class="skill-icon">∿</span></div>
+          <h4>MATLAB</h4>
+          <p>Simulation &middot; Simulink &middot; FFT/PSD</p>
+        </div>
+        <div class="skill-col">
+          <div class="skill-head"><span>03</span><span class="skill-icon">⏍</span></div>
+          <h4>Control Systems</h4>
+          <p>Nonlinear &middot; PID &middot; PLC/HMI</p>
+        </div>
+        <div class="skill-col">
+          <div class="skill-head"><span>04</span><span class="skill-icon">⛨</span></div>
+          <h4>Machine Learning</h4>
+          <p>SVR &middot; MLP &middot; Random Forest</p>
+        </div>
+        <div class="skill-col">
+          <div class="skill-head"><span>05</span><span class="skill-icon">∑</span></div>
+          <h4>LaTeX &amp; CAD</h4>
+          <p>COMSOL &middot; AutoCAD &middot; Inventor</p>
+        </div>
+      </div>
+
+      <!-- Certifications & Erasmus+ -->
+      <div class="bento-two" style="margin-top: 28px;">
+        <div class="glass-card">
+          <span class="mono-tag">CERTIFICATIONS</span>
+          <ul class="clean-list">
+            <li><strong>Project Control Management with MSP</strong> &mdash; 2019</li>
+            <li><strong>Robotics</strong> &mdash; Hormozgan University, 2018</li>
+            <li><strong>Applied Programming (C#)</strong> &mdash; 2015</li>
+            <li><strong>Knowledge-Based Entrepreneurship</strong> &mdash; 2014</li>
+            <li><strong>English Diploma</strong> &mdash; Iran Language Institute, 2013</li>
+            <li><strong>Student Robotics (Terms 1 &amp; 2)</strong> &mdash; Arad Robotic Industries, 2012</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <span class="mono-tag">ERASMUS+ &amp; INTERESTS</span>
+          <ul class="clean-list">
+            <li><strong>Tomorrow Is Today</strong> &mdash; Poland, Apr 2024</li>
+            <li><strong>Speak Up, Make a Difference</strong> &mdash; Hungary, Aug 2024</li>
+          </ul>
+          <div class="interests-wrap">
+            <span class="mono-tag" style="display:block; margin-bottom:10px;">INTERESTS &amp; BEYOND THE LAB</span>
+            <div class="tech-tags" style="justify-content:flex-start;">
+              <span>AI &amp; ML</span>
+              <span>Neuroscience</span>
+              <span>Control Systems</span>
+              <span>Astronomy</span>
+              <span>Yoga</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Timeline -->
+    <section id="timeline" class="section container">
+      <div class="section-label"><span>03</span> &mdash; JOURNEY &amp; TIMELINE</div>
+      <h2 class="section-title">Education, experience &amp; research.</h2>
+
+      <div class="timeline-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="education">Education</button>
+        <button class="filter-btn" data-filter="experience">Experience</button>
+        <button class="filter-btn" data-filter="research">Research &amp; Pubs</button>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item" data-category="education">
+          <div class="t-year">2023–2027</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EDUCATION &middot; MASTER'S</span>
+            <h4>M.Sc. in Automation Engineering &amp; Control of Complex Systems</h4>
+            <p class="t-meta">University of Catania &middot; Catania, Italy &middot; Oct 2023 – Feb 2027</p>
+            <p class="t-desc">Two-Year Merit-Based Scholarship recipient (top 5 admitted international MSc applicants). Focus on control systems, biomedical prototyping, and multiphysics simulation.<br/>
+            <strong>Thesis:</strong> <em>Comparative Study of Classical, ML-Augmented, and Deep-Learning-Based Methods for Nonlinear Dynamic Systems</em> — benchmarking manual vs. Bayesian-optimized PID and evaluating Polynomial Ridge, SVR, MLP (PyTorch), Random Forest, and GPR.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="experience">
+          <div class="t-year">2025–2026</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EXPERIENCE &middot; WORK</span>
+            <h4>International Student Tutor</h4>
+            <p class="t-meta">University of Catania (International Office) &middot; Catania, Italy &middot; Oct 2025 – Aug 2026</p>
+            <p class="t-desc">Assisted international students with enrollment, university registration, and Italian residency procedures while coordinating with university departments and offices.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="research">
+          <div class="t-year">2024–2026</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">RESEARCH &middot; M.SC. PROJECTS</span>
+            <h4>Biomedical Signal Analysis &amp; Multiphysics Modeling</h4>
+            <p class="t-meta">University of Catania &middot; Catania, Italy</p>
+            <p class="t-desc">MEMS-TEG experimental vibration/voltage analysis (FFT &amp; PSD), ECG/PCG stress-test signal filtering, EEG time-frequency analysis in MATLAB, COMSOL microfluidic two-phase flow simulation, and 3D patient-specific surgical guide prototyping.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="research">
+          <div class="t-year">Dec 2021</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">PUBLICATION &middot; JOURNAL</span>
+            <h4>Optimal operation of electric transport systems &amp; distributed energy resources in the smart city</h4>
+            <p class="t-meta">Elsevier &middot; Sustainable Cities and Society, Vol. 75, 103306</p>
+            <p class="t-desc">Co-authored with Pengfei Duan, Marzieh Askari, and Ziad M. Ali. <a href="https://doi.org/10.1016/j.scs.2021.103306" target="_blank" rel="noopener" class="text-link">DOI ↗</a></p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="experience">
+          <div class="t-year">2019</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EXPERIENCE &middot; INDUSTRY</span>
+            <h4>Distribution Line Design &amp; Energy Expert</h4>
+            <p class="t-meta">Shiraz Energy Consulting Engineering Co. &middot; Shiraz, Iran &middot; Feb – Dec 2019</p>
+            <p class="t-desc">Performed electrical &amp; mechanical design calculations for medium-voltage distribution lines (load flow, short-circuit, conductor sizing), route optimization, energy audits, and alternative power supply proposals for industrial clients.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="experience">
+          <div class="t-year">Jul–Aug 2017</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EXPERIENCE &middot; INTERNSHIP</span>
+            <h4>Student Intern — HSE &amp; Instrumentation</h4>
+            <p class="t-meta">Shiraz Petrochemical Complex &middot; Shiraz, Iran</p>
+            <p class="t-desc">Conducted HSE safety inspections, assisted with instrumentation inspections and preventive maintenance, and supported basic network monitoring.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education">
+          <div class="t-year">Jul–Aug 2016</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EDUCATION &middot; VISITING</span>
+            <h4>Visiting Summer Term</h4>
+            <p class="t-meta">University of Yazd &middot; Yazd, Iran</p>
+            <p class="t-desc">Completed general academic coursework during a summer exchange term (credits transferred to Hormozgan University).</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education">
+          <div class="t-year">2014–2019</div>
+          <div class="t-node"></div>
+          <div class="glass-card t-card">
+            <span class="mono-tag">EDUCATION &middot; BACHELOR'S</span>
+            <h4>B.Sc. in Electrical Engineering — Control</h4>
+            <p class="t-meta">Hormozgan University &middot; Bandar Abbas, Iran &middot; Sep 2014 – Jun 2019</p>
+            <p class="t-desc">Ranked 1st (2018) and 2nd (2015 &amp; 2019) among Control Engineering students.<br/>
+            <strong>Thesis &amp; Projects:</strong> Siemens S7-400/300 PLC &amp; TIA Portal automation (boiler management, level control, bottle filling, chemical mixture), PID &amp; modern control analysis in MATLAB, and Genetic Algorithm optimization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Contact -->
+    <section id="contact" class="section container contact-section">
+      <div class="section-label"><span>04</span> &mdash; CONTACT</div>
+      <h2 class="contact-title">
+        Let's close<br />
+        <span class="gradient-blue">the loop.</span>
+      </h2>
+
+      <div class="contact-list">
+        <a href="https://github.com/KimiaHemmat" target="_blank" rel="noopener" class="contact-row">
+          <span class="mono-num">01</span>
+          <span class="contact-name">GitHub</span>
+          <span class="contact-handle">github.com/KimiaHemmat</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/kimiahemmat" target="_blank" rel="noopener" class="contact-row">
+          <span class="mono-num">02</span>
+          <span class="contact-name">LinkedIn</span>
+          <span class="contact-handle">linkedin.com/in/kimiahemmat</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="mailto:kimia.hemmat@gmail.com" class="contact-row">
+          <span class="mono-num">03</span>
+          <span class="contact-name">Email</span>
+          <span class="contact-handle">kimia.hemmat@gmail.com</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>&copy; 2026 Kimia Hemmat</span>
+    <span class="mono-tag">CONTROL &middot; LEARNING &middot; OPEN SOURCE</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,113 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kimia Hemmat — Control & ML Engineer</title>
+  <title>Kimia Hemmat — Automation, Control &amp; Machine Learning</title>
+  <meta name="description" content="Kimia Hemmat is an MSc candidate in Automation Engineering and Control of Complex Systems at the University of Catania, working on nonlinear control, machine-learning dynamics prediction, biomedical signal processing and industrial automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kimia Hemmat — Automation, Control &amp; Machine Learning" />
+  <meta property="og:description" content="Nonlinear control, learned dynamics models, biomedical signals and industrial automation — projects and background of Kimia Hemmat, University of Catania." />
+  <meta property="og:url" content="https://kimiahemmat.github.io/" />
+  <meta property="og:image" content="https://kimiahemmat.github.io/kimia-hemmat-portrait.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M10 7V29M10 18L26 8M10 18L26 28' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <noscript><style>.project-panel{display:block !important}.project-chevron{display:none}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
 
-  <!-- Interactive Neural-Circuit Background Canvas -->
-  <canvas id="bg-canvas"></canvas>
+  <!-- Interactive neuron–circuit background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Navbar -->
   <header class="navbar-wrapper">
-    <nav class="navbar">
-      <a href="#" class="brand brand-k-effect">
+    <nav class="navbar" aria-label="Main">
+      <a href="#top" class="brand brand-k-effect" aria-label="Kimia Hemmat — back to top">
         <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <path class="k-stroke" d="M10 7V29M10 18L26 8M10 18L26 28" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="10" cy="7" r="2.2" fill="#38BDF8"/>
-            <circle class="k-node-center" cx="10" cy="18" r="2.6" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/>
-            <circle cx="10" cy="29" r="2.2" fill="#38BDF8"/>
-            <circle cx="26" cy="8" r="2.2" fill="#60A5FA"/>
-            <circle cx="26" cy="28" r="2.2" fill="#60A5FA"/>
+          <svg viewBox="0 0 36 36" fill="none" focusable="false">
+            <path class="k-stroke" d="M10 7V29M10 18L26 8M10 18L26 28" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="k-current" d="M10 29V18L26 8M10 18L26 28" stroke="#E0F2FE" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="7" r="2.1" fill="#38BDF8"/>
+            <circle cx="10" cy="29" r="2.1" fill="#38BDF8"/>
+            <circle cx="26" cy="8" r="2.1" fill="#60A5FA"/>
+            <circle cx="26" cy="28" r="2.1" fill="#60A5FA"/>
+            <circle class="k-junction" cx="10" cy="18" r="2.4" fill="#070B14" stroke="#38BDF8" stroke-width="1.7"/>
+            <circle class="k-spark-dot" cx="10" cy="18" r="1.5" fill="#E0F2FE"/>
           </svg>
         </span>
         <span class="brand-text">
-          <strong><span class="k-letter">K</span>imia Hemmat</strong>
+          <strong>Kimia Hemmat</strong>
           <small class="k-tagline">RESISTANCE IS FUTILE</small>
         </span>
       </a>
 
-      <div class="nav-links">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
         <a href="#projects"><span>01</span> PROJECTS</a>
         <a href="#skills"><span>02</span> SKILLS</a>
-        <a href="#timeline"><span>03</span> TIMELINE</a>
-        <a href="#contact"><span>04</span> CONTACT</a>
+        <a href="#beyond"><span>03</span> BEYOND THE LAB</a>
+        <a href="#timeline"><span>04</span> TIMELINE</a>
+        <a href="#contact"><span>05</span> CONTACT</a>
       </div>
 
-      <a href="Kimia_Hemmat_CV.pdf" download class="btn-cv-nav">↓ CV</a>
+      <a href="Kimia_Hemmat_CV.pdf" download class="btn-cv-nav">&darr; CV</a>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero Section -->
+  <main id="top">
+    <!-- Hero -->
     <section class="hero container">
-      <div class="pill-badge">
-        <span class="dot"></span>
-        AUTOMATION &amp; CONTROL &middot; ML RESEARCH
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="dot" aria-hidden="true"></span>
+            AUTOMATION &amp; CONTROL &middot; ML RESEARCH
+          </div>
+
+          <p class="hero-name">Kimia Hemmat</p>
+          <p class="hero-affil">MSc candidate in Automation Engineering and Control of Complex Systems (Biotechnology) &middot; University of Catania</p>
+
+          <h1>
+            Closing the loop<br />
+            between <span class="gradient-blue">control</span><br />
+            and learning.
+          </h1>
+
+          <p class="hero-subtitle">
+            I work where feedback control meets learned models: nonlinear system modelling,
+            machine-learning dynamics prediction, biomedical signal processing and industrial
+            automation. I am persistent, I love learning new things, and I genuinely love
+            technology and my field.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Explore Projects &#8600;</a>
+            <a href="Kimia_Hemmat_CV.pdf" download class="btn-secondary">&darr; Download CV</a>
+          </div>
+        </div>
+
+        <div class="hero-photo" aria-hidden="false">
+          <img src="kimia-hemmat-portrait.png" width="800" height="1000"
+     alt="Portrait of Kimia Hemmat" fetchpriority="high" />
+        </div>
       </div>
 
-      <h1>
-        Closing the loop<br />
-        between <span class="gradient-blue">control</span><br />
-        and learning.
-      </h1>
-
-      <p class="hero-subtitle">
-        I'm <strong>Kimia Hemmat</strong> — an Automation &amp; Control Engineer and Machine Learning Researcher building systems that stay stable, precise, and adaptive, where feedback control meets learned models.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">Explore Projects ↘</a>
-        <a href="Kimia_Hemmat_CV.pdf" download class="btn-secondary">↓ Download CV</a>
-      </div>
-
-      <!-- FIG 01 Closed Loop Interactive Card -->
+      <!-- FIG 01 Closed loop -->
       <div class="glass-card diagram-card">
         <div class="card-header-mono">
           <span>FIG. 01 — CLOSED LOOP</span>
-          <span class="live-indicator"><span class="dot"></span> LIVE</span>
+          <span class="live-indicator"><span class="dot" aria-hidden="true"></span> LIVE</span>
         </div>
 
-        <svg class="loop-svg" viewBox="0 0 760 210" fill="none">
+        <svg class="loop-svg" viewBox="0 0 760 210" fill="none" role="img"
+             aria-label="Closed-loop control diagram: reference r(t) enters a summing junction, the error e drives a controller producing u(t), the plant output y(t) is fed back to the junction.">
           <defs>
             <linearGradient id="sigGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#38BDF8"/>
               <stop offset="100%" stop-color="#3B82F6"/>
             </linearGradient>
           </defs>
-
           <path d="M55 95 H135" stroke="#38BDF8" stroke-width="1.6"/>
           <path d="M185 95 H255" stroke="#38BDF8" stroke-width="1.6"/>
           <path d="M405 95 H475" stroke="#38BDF8" stroke-width="1.6"/>
           <path d="M625 95 H705" stroke="#38BDF8" stroke-width="1.6"/>
-
           <path d="M665 95 V172 H160 V120" stroke="#3B82F6" stroke-width="1.6" stroke-opacity="0.78"/>
           <circle cx="665" cy="95" r="4" fill="#38BDF8"/>
-
-          <circle r="3.2" fill="#E0F2FE">
+          <circle class="loop-pulse" r="3.2" fill="#E0F2FE">
             <animateMotion dur="3.8s" repeatCount="indefinite" path="M55,95 H705"/>
           </circle>
-          <circle r="2.8" fill="#38BDF8">
+          <circle class="loop-pulse" r="2.8" fill="#38BDF8">
             <animateMotion dur="3.8s" begin="1.4s" repeatCount="indefinite" path="M665,95 V172 H160 V120"/>
           </circle>
-
           <circle cx="160" cy="95" r="24" fill="#0B1220" stroke="#38BDF8" stroke-width="1.6"/>
           <path d="M151 95 H169 M160 86 V104" stroke="#E2E8F0" stroke-width="1.6"/>
-          <text x="142" y="132" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">−</text>
-
+          <text x="142" y="132" fill="#A8BCD4" font-family="JetBrains Mono" font-size="12">−</text>
           <polygon points="135,95 127,90 127,100" fill="#38BDF8"/>
           <polygon points="255,95 247,90 247,100" fill="#38BDF8"/>
           <polygon points="475,95 467,90 467,100" fill="#38BDF8"/>
           <polygon points="705,95 697,90 697,100" fill="#38BDF8"/>
           <polygon points="160,120 155,128 165,128" fill="#3B82F6"/>
-
           <rect x="255" y="50" width="150" height="90" rx="12" fill="#0A1324" stroke="#38BDF8" stroke-width="1.4"/>
           <line x1="288" y1="74" x2="330" y2="95" stroke="#38BDF8" stroke-width="1.2" opacity="0.65"/>
           <line x1="288" y1="116" x2="330" y2="95" stroke="#38BDF8" stroke-width="1.2" opacity="0.65"/>
@@ -118,22 +144,20 @@
           <circle cx="330" cy="95" r="4.8" fill="#2563EB" stroke="#E0F2FE" stroke-width="1.2"/>
           <circle cx="372" cy="74" r="3.8" fill="#38BDF8"/>
           <circle cx="372" cy="116" r="3.8" fill="#38BDF8"/>
-
           <rect x="475" y="50" width="150" height="90" rx="12" fill="#0A1324" stroke="#38BDF8" stroke-width="1.4"/>
           <path d="M498 98 C518 48, 540 48, 550 95 C560 142, 582 142, 602 92" stroke="url(#sigGrad)" stroke-width="2" fill="none"/>
-
           <text x="65" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">r(t)</text>
           <text x="205" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">e</text>
           <text x="424" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">u(t)</text>
           <text x="662" y="80" fill="#CBD5E1" font-family="JetBrains Mono" font-size="13">y(t)</text>
-          <text x="278" y="160" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">NN &middot; controller</text>
-          <text x="530" y="160" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">plant</text>
-          <text x="380" y="195" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">feedback</text>
+          <text x="278" y="160" fill="#A8BCD4" font-family="JetBrains Mono" font-size="12">controller</text>
+          <text x="530" y="160" fill="#A8BCD4" font-family="JetBrains Mono" font-size="12">plant</text>
+          <text x="380" y="195" fill="#A8BCD4" font-family="JetBrains Mono" font-size="12">feedback</text>
         </svg>
 
         <div class="equations-row">
-          <div class="eq-pill">ẋ = f(x, u)</div>
-          <div class="eq-pill">V̇(x) &lt; 0</div>
+          <div class="eq-pill">&#7819; = f(x, u)</div>
+          <div class="eq-pill">e = r &minus; y</div>
         </div>
       </div>
     </section>
@@ -142,131 +166,257 @@
     <section id="projects" class="section container">
       <div class="section-label"><span>01</span> &mdash; FEATURED PROJECTS</div>
       <h2 class="section-title">Selected work.</h2>
-      <p class="section-desc">Core research across nonlinear control, experimental signal characterization, and industrial automation.</p>
+      <p class="section-desc">Core research across nonlinear control, experimental signal characterization, and industrial automation. Select a project to see its animation and explanation. Animations marked illustrative are visualisations, not measured recordings.</p>
 
-      <!-- P.01 M.Sc. Thesis (Inverted Pendulum) -->
-      <article class="glass-card project-card">
-        <div class="project-top">
-          <span class="mono-tag">P.01 &middot; M.SC. THESIS</span>
-          <span class="mono-badge">FEATURED</span>
-        </div>
-        <div class="project-header">
-          <div>
-            <h3>Classical vs. ML &amp; DL Methods for Nonlinear Dynamics</h3>
-            <p>A reproducible Python benchmark comparing manual PID and Bayesian-optimized PID (Optuna TPE) with Polynomial Ridge, SVR, MLP (PyTorch), Random Forest, and GPR on an RK4-simulated nonlinear pendulum. Achieved 52.84% lower nominal control effort with BO-PID and sub-10⁻⁷ one-step RMSE with Polynomial Ridge.</p>
-          </div>
-          <div class="tech-tags">
-            <span>Python</span>
-            <span>PyTorch</span>
-            <span>Optuna</span>
-            <span>Nonlinear Control</span>
-          </div>
-        </div>
-        <div class="interactive-frame">
-          <div class="frame-labels">
-            <span>INVERTED PENDULUM &middot; STABILIZATION</span>
-            <span class="hint">CLICK TO PERTURB</span>
-          </div>
-          <canvas id="pendulum-canvas"></canvas>
-        </div>
-        <div class="project-footer">
-          <a href="https://github.com/KimiaHemmat/smart-non-linear-controller" target="_blank" rel="noopener" class="text-link">View Repository on GitHub ↗</a>
-        </div>
-      </article>
+      <div class="project-list">
+      <article class="project-item" id="project-thesis">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-thesis" aria-expanded="false" aria-controls="panel-thesis">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.01 &middot; M.SC. THESIS &middot; IN PROGRESS</span>
+              <span class="project-title">Classical vs. ML &amp; DL Methods for Nonlinear Dynamics</span>
+              <span class="project-summary">Manual vs Bayesian-optimized PID, and ML dynamics predictors, on a torque-actuated pendulum.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-thesis" role="region" aria-labelledby="toggle-thesis" hidden>
+      <div class="project-header">
+        <div>
 
-      <!-- P.02 MEMS-TEG (Manuscript in preparation) -->
-      <article class="glass-card project-card">
-        <div class="project-top">
-          <span class="mono-tag">P.02 &middot; EXPERIMENTAL RESEARCH</span>
-          <span class="mono-badge">MANUSCRIPT IN PREP</span>
+          <p>My master&rsquo;s thesis asks a simple question on a torque-actuated pendulum: when does tuning or learning actually help? I compared a hand-tuned PID with offline Bayesian-optimized gains (Optuna TPE), and separately benchmarked Polynomial Ridge, SVR, an MLP, Random Forest and GPR as dynamics predictors — the predictors estimate the next state, they do not supply torque. The honest trade-offs are the result.</p>
         </div>
-        <div class="project-header">
-          <div>
-            <h3>MEMS &amp; Thermoelectric Generator (TEG) Analysis</h3>
-            <p>Experimental data acquisition and spectral characterization of a custom MEMS device coupled to a Thermoelectric Generator. Built filtering, Fast Fourier Transform (FFT), and Power Spectral Density (PSD) pipelines to analyze voltage and vibration behavior from oscilloscope measurements.</p>
-          </div>
-          <div class="tech-tags">
-            <span>MATLAB</span>
-            <span>FFT / PSD</span>
-            <span>Signal Processing</span>
-            <span>LaTeX</span>
-          </div>
+        <div class="tech-tags">
+          <span>Python</span><span>PyTorch</span><span>Optuna</span>
+          <span>scikit-learn</span><span>Nonlinear Control</span>
         </div>
-        <div class="interactive-frame">
-          <div class="frame-labels">
-            <span class="legend-raw">— RAW VOLTAGE</span>
-            <span class="legend-filt">— FILTERED SIGNAL</span>
-          </div>
-          <canvas id="signal-canvas"></canvas>
-        </div>
-      </article>
-
-      <!-- P.03 B.Sc. Thesis (PLC Boiler HMI) -->
-      <article class="glass-card project-card">
-        <div class="project-top">
-          <span class="mono-tag">P.03 &middot; B.SC. THESIS</span>
-          <span class="mono-badge">INDUSTRIAL AUTOMATION</span>
-        </div>
-        <div class="project-header">
-          <div>
-            <h3>PLC-Based Boiler Management System</h3>
-            <p>Designed and implemented an industrial boiler control and monitoring system using Siemens S7-400 and TIA Portal. Developed ladder logic, configured the HMI interface, and validated control stability through simulation and on-site testing.</p>
-          </div>
-          <div class="tech-tags">
-            <span>Siemens S7-400</span>
-            <span>TIA Portal</span>
-            <span>PLC / HMI</span>
-            <span>Control</span>
-          </div>
-        </div>
-        <div class="interactive-frame">
-          <div class="frame-labels">
-            <span>HMI SCHEMATIC &middot; BOILER LOOP</span>
-            <span class="legend-filt">LIVE SIMULATION</span>
-          </div>
-          <canvas id="boiler-canvas"></canvas>
-        </div>
-      </article>
-
-      <!-- Other Selected Projects -->
-      <div class="sub-section-head">
-        <span class="mono-tag">OTHER SELECTED PROJECTS</span>
       </div>
-      <div class="bento-two">
-        <div class="glass-card mini-project">
-          <span class="mono-tag">BIOMEDICAL &middot; SIGNAL</span>
-          <h4>ECG &amp; PCG Analysis During Stress Test</h4>
-          <p>Preprocessing, noise reduction, and time-frequency feature extraction to evaluate cardiac response under graded exercise.</p>
+
+      <ul class="metric-row" aria-label="Headline thesis results">
+        <li><strong>&minus;52.84%</strong><span>nominal control effort, BO-PID vs manual</span></li>
+        <li><strong>+10.31%</strong><span>tracking RMSE (the cost)</span></li>
+        <li><strong>+53.13%</strong><span>settling time (the cost)</span></li>
+        <li><strong>94 / 126</strong><span>grid cases settled by both designs</span></li>
+      </ul>
+      <p class="project-note">135 predefined local regulation cases, 810 trajectories, zero numerical failures. Polynomial Ridge — not the neural network — gave the lowest one-step prediction error; SVR and MLP cut mean angle error by 93.82% and 73.04% over a constant-velocity baseline. Simulation only, local regulation around the upright position.</p>
+
+      <div class="interactive-frame">
+        <div class="frame-labels">
+          <span>INVERTED PENDULUM &middot; MANUAL PID vs BO-PID</span>
+          <span class="hint">REAL THESIS PARAMETERS</span>
         </div>
-        <div class="glass-card mini-project">
-          <span class="mono-tag">NEURO &middot; MATLAB</span>
-          <h4>Brain Signal Processing (EEG)</h4>
-          <p>Time-frequency analysis and preprocessing of EEG datasets in MATLAB to identify neural activation patterns.</p>
+        <canvas id="pendulum-canvas" role="img"
+          aria-label="Animation of two torque-actuated inverted pendulums side by side: a manually tuned PID controller on the left and a Bayesian-optimized PID controller on the right, both stabilising from the same initial offset, with live angle error, torque and control effort readouts."></canvas>
+        <div class="anim-controls">
+          <button type="button" class="anim-btn" id="pend-play">Pause</button>
+          <button type="button" class="anim-btn" id="pend-pulse">Disturbance +0.30 N&middot;m</button>
+          <button type="button" class="anim-btn" id="pend-reset">Reset</button>
+          <label class="anim-slider">Initial offset
+            <input id="pend-offset" type="range" min="-0.6" max="0.6" step="0.05" value="0.3" aria-label="Initial pendulum offset in radians">
+            <span id="pend-offset-val">0.30 rad</span>
+          </label>
         </div>
-        <div class="glass-card mini-project">
-          <span class="mono-tag">BIOMEDICAL &middot; 3D CAD</span>
-          <h4>Patient-Specific Surgical Guide</h4>
-          <p>Converted medical imaging into 3D tibial models for osteosarcoma preoperative planning and resin-printed surgical guides.</p>
+      </div>
+
         </div>
-        <div class="glass-card mini-project">
-          <span class="mono-tag">MULTIPHYSICS &middot; COMSOL</span>
-          <h4>Microfluidic Two-Phase Flow Device</h4>
-          <p>Designed a microchannel system and simulated fluid dynamics and two-phase flow behavior using COMSOL Multiphysics.</p>
+      </article>
+      <article class="project-item" id="project-shear">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-shear" aria-expanded="false" aria-controls="panel-shear">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.02 &middot; EXPERIMENTAL RESEARCH &middot; 2024</span>
+              <span class="project-title">Floating MEMS&ndash;TEG Platform: Shear-Stress Energy Harvesting</span>
+              <span class="project-summary">Floating MEMS–TEG platform measured under three wave conditions, analysed with FFT and PSD.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-shear" role="region" aria-labelledby="toggle-shear" hidden>
+      <div class="project-header">
+        <div>
+
+          <p>I built a floating platform that pairs a MEMS shear-stress sensor with a thermoelectric generator, then measured its output voltage with an oscilloscope in a test tank under three conditions — still water, motor-driven waves, and waves at an angle, ten runs each. In MATLAB I compared the runs in the time and frequency domains (FFT and PSD) to see how the excitation changed the signal.</p>
         </div>
-        <div class="glass-card mini-project">
-          <span class="mono-tag">ENERGY &middot; MODELING</span>
-          <h4>Smart Energy Harvesting via Shear Stress</h4>
-          <p>Conceptualized a mechanical energy harvesting system and modeled its dynamics in MATLAB to estimate power output.</p>
+        <div class="tech-tags">
+          <span>MATLAB</span><span>FFT / PSD</span>
+          <span>Signal Processing</span><span>MEMS &middot; TEG</span>
         </div>
-        <a href="https://github.com/KimiaHemmat" target="_blank" rel="noopener" class="glass-card repo-cta">
+      </div>
+      <div class="interactive-frame">
+        <div class="frame-labels">
+          <span>OUTPUT VOLTAGE WAVEFORM</span>
+          <span class="hint">ILLUSTRATIVE TRACE</span>
+        </div>
+        <canvas id="signal-canvas" role="img"
+          aria-label="Illustrative animated output-voltage waveform of the floating MEMS and thermoelectric generator platform, switchable between no motor, with motor and motor at angle conditions, showing raw and filtered traces."></canvas>
+        <div class="anim-controls" role="group" aria-label="Waveform controls">
+          <button type="button" class="anim-btn cond-btn" data-cond="none" aria-pressed="false">No motor</button>
+          <button type="button" class="anim-btn cond-btn" data-cond="motor" aria-pressed="true">With motor</button>
+          <button type="button" class="anim-btn cond-btn" data-cond="angle" aria-pressed="false">Motor at angle</button>
+          <span class="anim-sep" aria-hidden="true"></span>
+          <button type="button" class="anim-btn" id="wave-raw" aria-pressed="true">Raw</button>
+          <button type="button" class="anim-btn" id="wave-filtered" aria-pressed="true">Filtered</button>
+          <button type="button" class="anim-btn" id="wave-play">Pause</button>
+        </div>
+      </div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-plc">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-plc" aria-expanded="false" aria-controls="panel-plc">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.03 &middot; B.SC. THESIS &middot; 2019</span>
+              <span class="project-title">Industrial PLC Systems — Siemens TIA Portal</span>
+              <span class="project-summary">Siemens S7-400/S7-300 boiler, level, bottle-filling and chemical-mixture systems in TIA Portal.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-plc" role="region" aria-labelledby="toggle-plc" hidden>
+      <div class="project-header">
+        <div>
+
+          <p>Designed and implemented a PLC-based boiler management and monitoring system using Siemens S7-400 and TIA Portal — ladder logic, HMI configuration, simulation and on-site testing. The same year I built three further S7-300 systems: level control, bottle filling, and chemical-mixture control and monitoring.</p>
+        </div>
+        <div class="tech-tags">
+          <span>Siemens S7-400 / S7-300</span><span>TIA Portal</span>
+          <span>PLC / HMI</span><span>Ladder Logic</span>
+        </div>
+      </div>
+      <div class="interactive-frame">
+        <div class="frame-labels">
+          <span>HMI SCHEMATIC &middot; BOILER LOOP</span>
+          <span class="legend-filt">ILLUSTRATIVE SIMULATION</span>
+        </div>
+        <canvas id="boiler-canvas" role="img"
+          aria-label="Illustrative HMI schematic of the boiler control loop showing tank level, temperature and PLC status updating over time."></canvas>
+      </div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-surgical">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-surgical" aria-expanded="false" aria-controls="panel-surgical">
+            <span class="project-toggle-main">
+              <span class="mono-tag">BIOMEDICAL &middot; ADDITIVE MANUFACTURING &middot; 2024/2025</span>
+              <span class="project-title">Tibial Osteosarcoma Surgical Guide — Case Study</span>
+              <span class="project-summary">SLA, LCD and FDM routes compared for a training-only surgical guide — process, material and cost.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-surgical" role="region" aria-labelledby="toggle-surgical" hidden>
+
+          <!-- ============================================================
+               KIMIA: put your surgical-guide image/design here.
+               Replace the .image-slot div below with e.g.
+               <img class="project-img" src="images/your-image.jpg"
+                    alt="Tibial osteosarcoma surgical guide" loading="lazy" />
+               ============================================================ -->
+          <div class="image-slot" role="img" aria-label="Placeholder for Kimia's surgical-guide design image">
+            <span>Surgical-guide design image</span>
+            <small>to be added</small>
+          </div>
+        <p>For a tibial osteosarcoma training kit, I compared SLA, LCD resin and FDM manufacturing routes for a patient-specific surgical guide — process, material, supports and cost. The cost model put an SLA guide at $739 per unit at 1,000 kits a year, dominated by labour; a redesigned production scenario brought it to about $110. Training model only — no clinical use.</p>
+        <div class="tech-tags tags-left"><span>Meshmixer</span><span>SLA / LCD / FDM</span><span>Cost Modelling</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-ecg">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-ecg" aria-expanded="false" aria-controls="panel-ecg">
+            <span class="project-toggle-main">
+              <span class="mono-tag">BIOMEDICAL &middot; SIGNAL</span>
+              <span class="project-title">ECG &amp; PCG Analysis During Stress Test</span>
+              <span class="project-summary">Cardiac signal filtering and feature extraction under graded exercise.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-ecg" role="region" aria-labelledby="toggle-ecg" hidden>
+
+
+        <canvas id="ecg-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animated ECG trace with heart-sound markers, representing cardiac signal analysis during a graded exercise stress test."></canvas>
+        <p>Filtering and noise-reduction pipelines with time- and frequency-domain features to evaluate cardiac response under graded exercise. Illustrative trace.</p>
+        <div class="tech-tags tags-left"><span>MATLAB</span><span>ECG / PCG</span><span>Feature Extraction</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-eeg">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-eeg" aria-expanded="false" aria-controls="panel-eeg">
+            <span class="project-toggle-main">
+              <span class="mono-tag">NEURO &middot; MATLAB</span>
+              <span class="project-title">Brain Signal Processing (EEG)</span>
+              <span class="project-summary">EEG preprocessing and time-frequency analysis in MATLAB.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-eeg" role="region" aria-labelledby="toggle-eeg" hidden>
+
+
+        <canvas id="eeg-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animated multi-channel EEG traces with a time-frequency spectrogram, representing EEG preprocessing and analysis in MATLAB."></canvas>
+        <p>MATLAB preprocessing and time-frequency analysis of EEG to identify neural activation patterns associated with cognitive and sensory stimuli. Illustrative trace.</p>
+        <div class="tech-tags tags-left"><span>MATLAB</span><span>EEG</span><span>Time-Frequency</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-micro">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-micro" aria-expanded="false" aria-controls="panel-micro">
+            <span class="project-toggle-main">
+              <span class="mono-tag">MULTIPHYSICS &middot; COMSOL</span>
+              <span class="project-title">Microfluidic Two-Phase Flow Device</span>
+              <span class="project-summary">Microchannel design and two-phase flow simulation in COMSOL Multiphysics.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-micro" role="region" aria-labelledby="toggle-micro" hidden>
+
+
+        <canvas id="micro-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animation of droplets of one fluid moving through a microchannel in another fluid, representing COMSOL two-phase flow simulation."></canvas>
+        <p>Designed a microchannel system and simulated two-phase flow behaviour in COMSOL Multiphysics. Illustrative animation.</p>
+        <div class="tech-tags tags-left"><span>COMSOL</span><span>Microfluidics</span><span>Multiphysics</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-early">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-early" aria-expanded="false" aria-controls="panel-early">
+            <span class="project-toggle-main">
+              <span class="mono-tag">EARLY CONTROL &amp; OPTIMIZATION &middot; 2018</span>
+              <span class="project-title">MATLAB Control Studies</span>
+              <span class="project-summary">PID simulation, modern control analysis and genetic-algorithm optimization in MATLAB.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-early" role="region" aria-labelledby="toggle-early" hidden>
+
+
+        <canvas id="early-canvas" class="mini-canvas" role="img"
+            aria-label="Illustrative animation of a PID step response settling to its setpoint, representing early MATLAB control studies."></canvas>
+          <p>PID system simulation and modern control analysis in MATLAB, genetic-algorithm optimization of a projectile-throwing problem, and basic flight-instruments research — the start of my control-systems path, a year before the PLC thesis.</p>
+        <div class="tech-tags tags-left"><span>MATLAB</span><span>PID</span><span>Genetic Algorithm</span></div>
+
+        </div>
+      </article>
+      </div>
+
+        <a href="https://github.com/KimiaHemmat" target="_blank" rel="noopener" class="repo-cta">
           <div>
             <span class="mono-tag">REPOSITORIES</span>
-            <h3>All code, open.</h3>
+            <h3>Code on GitHub.</h3>
             <p class="mono-sub">github.com/KimiaHemmat</p>
           </div>
-          <span class="circle-arrow">↗</span>
+          <span class="circle-arrow" aria-hidden="true">&#8599;</span>
         </a>
-      </div>
     </section>
 
     <!-- 02 Skills -->
@@ -276,194 +426,249 @@
 
       <div class="skills-grid">
         <div class="skill-col">
-          <div class="skill-head"><span>01</span><span class="skill-icon">&lt;/&gt;</span></div>
-          <h4>Python</h4>
-          <p>PyTorch &middot; Optuna &middot; NumPy/SciPy</p>
+          <div class="skill-head"><span>01</span><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span></div>
+          <h4>Programming &amp; Simulation</h4>
+          <p>Python (NumPy, Pandas, Matplotlib, SciPy, scikit-learn, PyTorch, Optuna) &middot; MATLAB/Simulink &middot; COMSOL Multiphysics</p>
         </div>
         <div class="skill-col">
-          <div class="skill-head"><span>02</span><span class="skill-icon">∿</span></div>
-          <h4>MATLAB</h4>
-          <p>Simulation &middot; Simulink &middot; FFT/PSD</p>
+          <div class="skill-head"><span>02</span><span class="skill-icon" aria-hidden="true">&#8767;</span></div>
+          <h4>Control &amp; ML</h4>
+          <p>Nonlinear modelling &amp; identification &middot; PID &middot; Bayesian optimization (TPE) &middot; Polynomial Ridge, SVR, MLP, Random Forest, GPR</p>
         </div>
         <div class="skill-col">
-          <div class="skill-head"><span>03</span><span class="skill-icon">⏍</span></div>
-          <h4>Control Systems</h4>
-          <p>Nonlinear &middot; PID &middot; PLC/HMI</p>
+          <div class="skill-head"><span>03</span><span class="skill-icon" aria-hidden="true">&#8984;</span></div>
+          <h4>Development Tools</h4>
+          <p>Git &middot; LaTeX &middot; PyCharm &middot; Jupyter Notebook &middot; Anaconda</p>
         </div>
         <div class="skill-col">
-          <div class="skill-head"><span>04</span><span class="skill-icon">⛨</span></div>
-          <h4>Machine Learning</h4>
-          <p>SVR &middot; MLP &middot; Random Forest</p>
+          <div class="skill-head"><span>04</span><span class="skill-icon" aria-hidden="true">&#11043;</span></div>
+          <h4>CAD &amp; Prototyping</h4>
+          <p>Autodesk Inventor &middot; AutoCAD &middot; Meshmixer &middot; Cura &middot; Bambu Studio</p>
         </div>
         <div class="skill-col">
-          <div class="skill-head"><span>05</span><span class="skill-icon">∑</span></div>
-          <h4>LaTeX &amp; CAD</h4>
-          <p>COMSOL &middot; AutoCAD &middot; Inventor</p>
+          <div class="skill-head"><span>05</span><span class="skill-icon" aria-hidden="true">&#8721;</span></div>
+          <h4>Industrial Automation</h4>
+          <p>Siemens TIA Portal &middot; S7-400 / S7-300 PLC &middot; HMI &middot; Proteus</p>
         </div>
       </div>
 
-      <!-- Languages -->
       <div class="glass-card lang-card">
         <span class="mono-tag">LANGUAGES</span>
         <div class="lang-row">
-          <div class="lang-item">
-            <strong>Persian</strong>
-            <span>Native</span>
-          </div>
-          <div class="lang-item">
-            <strong>English</strong>
-            <span>C1 &middot; Advanced</span>
-          </div>
-          <div class="lang-item">
-            <strong>Italian</strong>
-            <span>B1 &middot; Intermediate</span>
-          </div>
+          <div class="lang-item"><strong>Persian</strong><span>Native</span></div>
+          <div class="lang-item"><strong>English</strong><span>C1 &middot; Advanced</span></div>
+          <div class="lang-item"><strong>Italian</strong><span>B1 &middot; Intermediate</span></div>
         </div>
       </div>
+    </section>
 
-      <!-- Certifications & Erasmus+ -->
-      <div class="bento-two" style="margin-top: 20px;">
+    <!-- 03 Beyond the lab -->
+    <section id="beyond" class="section container">
+      <div class="section-label"><span>03</span> &mdash; BEYOND THE LAB</div>
+      <h2 class="section-title">More about me.</h2>
+      <p class="section-desc">This site is for getting to know me, not only my academic side — so the older certificates, the Erasmus+ projects and the hands-on automotive work stay.</p>
+
+      <div class="bento-two">
         <div class="glass-card">
-          <span class="mono-tag">CERTIFICATIONS &amp; TRAINING</span>
+          <span class="mono-tag">CERTIFICATES &amp; TRAINING</span>
           <ul class="clean-list">
-            <li><strong>Italian Language Certificate (B1)</strong> &mdash; University of Catania (Feb 2026)</li>
-            <li><strong>Project Control Management with MSP</strong> &mdash; South Industrial Management Institute (2019)</li>
-            <li><strong>Robotics</strong> &mdash; Hormozgan University (2018)</li>
-            <li><strong>Applied Programming (C#)</strong> &mdash; South Industrial Management Institute (2015)</li>
-            <li><strong>Knowledge-Based Entrepreneurship</strong> &mdash; Hormozgan Science &amp; Tech Park (2014)</li>
-            <li><strong>English Diploma</strong> &mdash; Iran Language Institute (2013)</li>
-            <li><strong>Student Robotics (Terms 1 &amp; 2)</strong> &mdash; Arad Robotic Industries (2012)</li>
+            <li><strong>Project Control Management with MSP</strong> &mdash; South Industrial Management Institute, 2019</li>
+            <li><strong>Robotics</strong> &mdash; Hormozgan University, 2018</li>
+            <li><strong>Fundamentals of Applied Programming (C#)</strong> &mdash; South Industrial Management Institute, 2015</li>
+            <li><strong>Knowledge-Based Companies and Entrepreneurship</strong> &mdash; Hormozgan Province Science &amp; Technology Park, 2014</li>
+            <li><strong>English Diploma</strong> &mdash; Iran Language Institute, 2013</li>
+            <li><strong>Student Robotics, First and Second Terms</strong> &mdash; Arad Robotic Industries, 2012</li>
           </ul>
         </div>
 
         <div class="glass-card">
-          <span class="mono-tag">ERASMUS+ &amp; INTERESTS</span>
+          <span class="mono-tag">ERASMUS+ PROJECTS</span>
           <ul class="clean-list">
-            <li><strong>Tomorrow Is Today</strong> &mdash; Poland (Apr 2024)</li>
-            <li><strong>Speak Up, Make a Difference</strong> &mdash; Hungary (Aug 2024)</li>
+            <li><strong>Tomorrow Is Today</strong> &mdash; Poland, 9&ndash;16 April 2024</li>
+            <li><strong>Speak Up, Make a Difference, Stop Bullying</strong> &mdash; Hungary, 8&ndash;16 August 2024</li>
           </ul>
+
           <div class="interests-wrap">
-            <span class="mono-tag" style="display:block; margin-bottom:10px;">INTERESTS &amp; BEYOND THE LAB</span>
-            <div class="tech-tags" style="justify-content:flex-start;">
-              <span>AI &amp; ML</span>
-              <span>Neuroscience</span>
-              <span>Control Systems</span>
-              <span>Astronomy</span>
-              <span>Yoga</span>
+            <span class="mono-tag block-tag">HANDS-ON AUTOMOTIVE</span>
+            <ul class="clean-list">
+              <li><strong>Specialized Car Repair Trainee</strong> &mdash; Carfix Repair Shop, Shiraz, Dec 2019 &ndash; Mar 2020. Car-problem diagnosis with smart devices and initial car services.</li>
+              <li><strong>Classic Car Renovating</strong> &mdash; Shiraz, Sep &ndash; Oct 2020</li>
+            </ul>
+          </div>
+
+          <div class="interests-wrap">
+            <span class="mono-tag block-tag">INTERESTS</span>
+            <div class="tech-tags tags-left">
+              <span>AI &amp; ML</span><span>Neuroscience</span><span>Control Systems</span>
+              <span>Astronomy</span><span>Yoga</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 Timeline -->
+    <!-- 04 Timeline -->
     <section id="timeline" class="section container">
-      <div class="section-label"><span>03</span> &mdash; JOURNEY &amp; TIMELINE</div>
+      <div class="section-label"><span>04</span> &mdash; JOURNEY &amp; TIMELINE</div>
       <h2 class="section-title">Education, experience &amp; research.</h2>
+      <p class="section-desc">Ordered by end date, newest first.</p>
 
-      <div class="timeline-filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="education">Education</button>
-        <button class="filter-btn" data-filter="experience">Experience</button>
-        <button class="filter-btn" data-filter="research">Research &amp; Pubs</button>
+      <div class="timeline-filters" role="group" aria-label="Filter timeline by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education</button>
+        <button type="button" class="filter-btn" data-filter="experience" aria-pressed="false">Experience</button>
+        <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research &amp; Pubs</button>
+        <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Beyond the Lab</button>
       </div>
 
       <div class="timeline">
         <div class="timeline-item" data-category="education">
-          <div class="t-date">Oct 2023 –<br/>Feb 2027</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2027</span>Oct 2023 – Feb 2027 (expected)</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">EDUCATION &middot; MASTER'S</span>
-            <h4>M.Sc. in Automation Engineering &amp; Control of Complex Systems</h4>
+            <h4>MSc in Automation Engineering and Control of Complex Systems (Biotechnology)</h4>
             <p class="t-meta">University of Catania &middot; Catania, Italy</p>
-            <p class="t-desc">Two-Year Merit-Based Scholarship recipient (top 5 admitted international MSc applicants). Focus on control systems, biomedical prototyping, and multiphysics simulation.<br/>
-            <strong>Thesis:</strong> <em>Comparative Study of Classical, ML-Augmented, and Deep-Learning-Based Methods for Nonlinear Dynamic Systems</em>.</p>
+            <p class="t-desc">Recipient of the University of Catania&rsquo;s two-year merit-based scholarship, awarded to top-ranked international applicants. Focus on control systems, biomedical device prototyping and multiphysics simulation; degree taught in English.<br/>
+            <strong>Thesis:</strong> <em>Comparative Study of Classical, Machine-Learning-Augmented, and Deep-Learning-Based Methods for Nonlinear Dynamic Systems</em>.</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="experience">
-          <div class="t-date">Oct 2025 –<br/>Aug 2026</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2026</span>Oct 2025 – Aug 2026</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">EXPERIENCE &middot; WORK</span>
             <h4>International Student Tutor</h4>
-            <p class="t-meta">University of Catania (International Office) &middot; Catania, Italy</p>
-            <p class="t-desc">Assisted international students with enrollment, university registration, and Italian residency procedures while coordinating with university departments and offices.</p>
+            <p class="t-meta">University of Catania &middot; Catania, Italy</p>
+            <p class="t-desc">Assisted international students with enrollment, university registration and Italian residency procedures, coordinating with university departments and offices.</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="research">
-          <div class="t-date">2024 –<br/>2026</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2026</span>2024 – 2026</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">RESEARCH &middot; M.SC. PROJECTS</span>
             <h4>MEMS-TEG, Biomedical Signals &amp; Multiphysics</h4>
             <p class="t-meta">University of Catania &middot; Catania, Italy</p>
-            <p class="t-desc">Experimental MEMS-TEG spectral analysis (FFT &amp; PSD), ECG/PCG stress-test filtering, EEG analysis in MATLAB, COMSOL microfluidic simulation, and 3D patient-specific surgical guide prototyping.</p>
+            <p class="t-desc">Floating MEMS&ndash;TEG platform with FFT/PSD spectral analysis, ECG/PCG stress-test signal analysis, EEG time-frequency analysis in MATLAB, COMSOL microfluidic two-phase flow simulation, and a tibial surgical-guide additive-manufacturing case study.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="personal">
+          <div class="t-date"><span class="t-year">2024</span>8 – 16 Aug 2024</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">ERASMUS+</span>
+            <h4>Speak Up, Make a Difference, Stop Bullying</h4>
+            <p class="t-meta">Hungary</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="personal">
+          <div class="t-date"><span class="t-year">2024</span>9 – 16 Apr 2024</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">ERASMUS+</span>
+            <h4>Tomorrow Is Today</h4>
+            <p class="t-meta">Poland</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="research">
-          <div class="t-date">Dec 2021</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2021</span>Dec 2021</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">PUBLICATION &middot; JOURNAL</span>
-            <h4>Optimal operation of electric transport systems &amp; distributed energy resources in the smart city</h4>
-            <p class="t-meta">Elsevier &middot; Sustainable Cities and Society, Vol. 75, 103306</p>
-            <p class="t-desc">Co-authored with Pengfei Duan, Marzieh Askari, and Ziad M. Ali. <a href="https://doi.org/10.1016/j.scs.2021.103306" target="_blank" rel="noopener" class="text-link">DOI ↗</a></p>
+            <h4>Optimal operation and simultaneous analysis of the electric transport systems and distributed energy resources in the smart city</h4>
+            <p class="t-meta">Sustainable Cities and Society, Vol. 75, 103306 &middot; published as Kimia Hemat</p>
+            <p class="t-desc"><a href="https://doi.org/10.1016/j.scs.2021.103306" target="_blank" rel="noopener" class="text-link">DOI: 10.1016/j.scs.2021.103306 &#8599;</a></p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="personal">
+          <div class="t-date"><span class="t-year">2020</span>Sep – Oct 2020</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">BEYOND THE LAB &middot; AUTOMOTIVE</span>
+            <h4>Classic Car Renovating</h4>
+            <p class="t-meta">Shiraz, Iran</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="personal">
+          <div class="t-date"><span class="t-year">2020</span>Dec 2019 – Mar 2020</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">BEYOND THE LAB &middot; AUTOMOTIVE</span>
+            <h4>Specialized Car Repair Trainee</h4>
+            <p class="t-meta">Carfix Repair Shop &middot; Shiraz, Iran</p>
+            <p class="t-desc">Car-problem diagnosis with smart devices and initial car services.</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="experience">
-          <div class="t-date">Feb 2019 –<br/>Dec 2019</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2019</span>Aug – Dec 2019</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">EXPERIENCE &middot; INDUSTRY</span>
-            <h4>Distribution Line Design &amp; Energy Expert</h4>
-            <p class="t-meta">Shiraz Energy Consulting Engineering Company (Moshiran) &middot; Shiraz, Iran</p>
-            <p class="t-desc">Performed electrical &amp; mechanical design calculations for medium-voltage distribution lines (load flow, short-circuit, conductor sizing), route optimization, energy audits, and alternative power supply proposals for industrial clients.</p>
+            <h4>Distribution Line Design Expert</h4>
+            <p class="t-meta">Shiraz Energy Consulting Engineering Company &middot; Shiraz, Iran</p>
+            <p class="t-desc">Electrical and mechanical design calculations for distribution lines.</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="experience">
-          <div class="t-date">Jul 2017 –<br/>Aug 2017</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
-            <span class="mono-tag">EXPERIENCE &middot; INTERNSHIP</span>
-            <h4>Student Intern — HSE &amp; Instrumentation</h4>
-            <p class="t-meta">Shiraz Petrochemical Complex &middot; Shiraz, Iran</p>
-            <p class="t-desc">Conducted HSE safety inspections, assisted with instrumentation inspections and preventive maintenance, and supported basic network monitoring.</p>
+          <div class="t-date"><span class="t-year">2019</span>Feb – Aug 2019</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EXPERIENCE &middot; INDUSTRY</span>
+            <h4>Energy Expert</h4>
+            <p class="t-meta">Shiraz Energy Consulting Engineering Company &middot; Shiraz, Iran</p>
+            <p class="t-desc">Energy-sector engineering work, before moving to the distribution line design role.</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="education">
-          <div class="t-date">Jul 2016 –<br/>Aug 2016</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
+          <div class="t-date"><span class="t-year">2019</span>Sep 2014 – Jun 2019</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &middot; BACHELOR'S</span>
+            <h4>BSc in Electrical Engineering — Control</h4>
+            <p class="t-meta">Hormozgan University &middot; Bandar Abbas, Iran</p>
+            <p class="t-desc">Ranked 1st in 2018 and 2nd in 2015 and 2019 among Control Engineering semester cohorts.<br/>
+            <strong>Thesis &amp; projects:</strong> Siemens S7-400 boiler management and S7-300 level control, bottle filling and chemical-mixture systems in TIA Portal; MATLAB PID simulation, modern control analysis and genetic-algorithm optimization (2018).</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="experience">
+          <div class="t-date"><span class="t-year">2017</span>Jul – Aug 2017</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EXPERIENCE &middot; INTERNSHIP</span>
+            <h4>Student Intern</h4>
+            <p class="t-meta">Shiraz Petrochemical Complex &middot; Shiraz, Iran</p>
+            <p class="t-desc">HSE inspections, instrumentation checks, and basic network monitoring under IT supervision.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education">
+          <div class="t-date"><span class="t-year">2016</span>Jul – Aug 2016</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
             <span class="mono-tag">EDUCATION &middot; VISITING</span>
             <h4>Visiting Summer Student</h4>
             <p class="t-meta">University of Yazd &middot; Yazd, Iran</p>
-            <p class="t-desc">Completed general coursework during a summer visiting term, with credits transferred toward my B.Sc. at Hormozgan University.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-category="education">
-          <div class="t-date">Sep 2014 –<br/>Jun 2019</div>
-          <div class="t-node"></div>
-          <div class="glass-card t-card">
-            <span class="mono-tag">EDUCATION &middot; BACHELOR'S</span>
-            <h4>B.Sc. in Electrical Engineering — Control</h4>
-            <p class="t-meta">Hormozgan University &middot; Bandar Abbas, Iran</p>
-            <p class="t-desc">Ranked 1st (2018) and 2nd (2015 &amp; 2019) among Control Engineering students.<br/>
-            <strong>Thesis &amp; Projects:</strong> Siemens S7-400/300 PLC &amp; TIA Portal automation (boiler management, level control, bottle filling, chemical mixture), PID &amp; modern control analysis in MATLAB, and Genetic Algorithm optimization.</p>
+            <p class="t-desc">General coursework during a summer visiting term, with credits transferred toward my BSc at Hormozgan University.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 Contact -->
+    <!-- 05 Contact -->
     <section id="contact" class="section container contact-section">
-      <div class="section-label"><span>04</span> &mdash; CONTACT</div>
+      <div class="section-label"><span>05</span> &mdash; CONTACT</div>
       <h2 class="contact-title">
         Let's close<br />
         <span class="gradient-blue">the loop.</span>
@@ -474,19 +679,19 @@
           <span class="mono-num">01</span>
           <span class="contact-name">GitHub</span>
           <span class="contact-handle">github.com/KimiaHemmat</span>
-          <span class="contact-arrow">↗</span>
+          <span class="contact-arrow" aria-hidden="true">&#8599;</span>
         </a>
         <a href="https://linkedin.com/in/kimiahemmat" target="_blank" rel="noopener" class="contact-row">
           <span class="mono-num">02</span>
           <span class="contact-name">LinkedIn</span>
           <span class="contact-handle">linkedin.com/in/kimiahemmat</span>
-          <span class="contact-arrow">↗</span>
+          <span class="contact-arrow" aria-hidden="true">&#8599;</span>
         </a>
         <a href="mailto:kimia.hemmat@gmail.com" class="contact-row">
           <span class="mono-num">03</span>
           <span class="contact-name">Email</span>
           <span class="contact-handle">kimia.hemmat@gmail.com</span>
-          <span class="contact-arrow">↗</span>
+          <span class="contact-arrow" aria-hidden="true">&#8599;</span>
         </a>
       </div>
     </section>
@@ -494,7 +699,7 @@
 
   <footer class="footer container">
     <span>&copy; 2026 Kimia Hemmat</span>
-    <span class="mono-tag">CONTROL &middot; LEARNING &middot; OPEN SOURCE</span>
+    <span class="mono-tag">CONTROL &middot; LEARNING &middot; RESISTANCE IS FUTILE</span>
   </footer>
 
   <script src="script.js"></script>

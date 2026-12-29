@@ -1038,3 +1038,13 @@ body > header, body > main, body > footer { position: relative; z-index: 1; }
  .t-card{grid-column:2;grid-row:2;margin:0;padding:12px 14px;min-width:0}
  .timeline-item:hover .t-card,.timeline-item.is-active .t-card{transform:none}
 }
+
+/* Galaxy footer */
+.footer-galaxy{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;text-align:left;border-top:1px solid rgba(125,211,252,.12);padding:30px 6px 38px;position:relative;z-index:1}
+.footer-mark{position:relative;width:54px;height:54px}.footer-k-svg{width:50px;height:50px;filter:drop-shadow(0 0 10px rgba(56,189,248,.35))}.footer-gamma{position:absolute;right:-2px;top:-7px;font-size:15px;line-height:1;color:#ddd6fe;text-shadow:0 0 10px rgba(167,139,250,.8);opacity:0;transform:translateY(3px) scale(.8);transition:.45s cubic-bezier(.2,.8,.2,1)}.footer-mark:hover .footer-gamma{opacity:1;transform:translateY(0) scale(1)}
+.footer-line{font-size:1.19rem;line-height:1.55;font-weight:560;letter-spacing:.005em;margin:0 0 8px;max-width:720px;background:linear-gradient(100deg,#e0f2fe,#a5f3fc,#7dd3fc,#c4b5fd,#e0f2fe);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:footerFlow 10s ease-in-out infinite}
+@keyframes footerFlow{50%{background-position:100% 0}}
+.footer-copy{font:600 .68rem monospace;letter-spacing:.16em;color:#64748b}
+@media (prefers-reduced-motion:reduce){.footer-line{animation:none}}
+
+@media (max-width:760px){.footer-galaxy{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;text-align:left;border-top:1px solid rgba(125,211,252,.12);padding:30px 6px 38px;position:relative;z-index:1}#footer-galaxy{margin:auto;width:min(260px,86vw)}.footer-line{margin-left:auto;margin-right:auto}}

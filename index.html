@@ -19,6 +19,7 @@
   <noscript><style>.project-panel{display:block !important}.project-chevron{display:none}</style></noscript>
 </head>
 <body>
+    <canvas class="site-network" id="hero-network" aria-hidden="true"></canvas>
   <a class="skip-link" href="#projects">Skip to projects</a>
 
   <header class="navbar-wrapper">
@@ -61,23 +62,16 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="hero-bg hero-bg-dim" aria-hidden="true"></div>
-      <div class="hero-bg hero-bg-bright" aria-hidden="true"></div>
-      <canvas class="hero-pulses" id="hero-pulses" aria-hidden="true"></canvas>
-      <span class="hero-tag hero-tag-cm" aria-hidden="true">C<sub>m</sub> &middot; membrane capacitance</span>
-      <span class="hero-tag hero-tag-gion" aria-hidden="true">g<sub>ion</sub> &middot; ion conductance</span>
-      <span class="hero-tag hero-tag-isyn" aria-hidden="true">I<sub>syn</sub> &middot; synaptic current</span>
       <div class="hero-fade" aria-hidden="true"></div>
       <div class="hero-inner container">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="pill-badge">
             <span class="dot" aria-hidden="true"></span>
-            AUTOMATION &amp; CONTROL &middot; ML RESEARCH
+            AUTOMATION &amp; CONTROL &middot; BIOTECHNOLOGY &middot; ML RESEARCH
           </div>
 
           <p class="hero-name">Kimia Hemmat</p>
-          <p class="hero-affil">MSc candidate in Automation Engineering and Control of Complex Systems (Biotechnology) &middot; University of Catania</p>
 
           <h1>
             Closing the loop<br />
@@ -177,7 +171,7 @@
     <section id="projects" class="section container">
       <div class="section-label"><span>01</span> &mdash; FEATURED PROJECTS</div>
       <h2 class="section-title">Selected work.</h2>
-      <p class="section-desc">Selected work in chronological order, newest first — from nonlinear control and biomedical engineering to industrial automation. Select a project to see its animation and explanation. Animations marked illustrative are visualisations, not measured recordings.</p>
+      <p class="section-desc">Click a project to see more.</p>
 
       <div class="project-list">
       <article class="project-item" id="project-thesis">
@@ -246,8 +240,21 @@
 
           <div class="surgical-layout">
             <figure class="surgical-figure">
-              <img src="surgical-guide.webp" width="610" height="1064" loading="lazy"
-                   alt="Training model of a tibial osteosarcoma with the translucent surgical guide fitted around the bone and tumour" />
+              <svg class="surgical-animation" viewBox="0 0 320 430" role="img" aria-label="Simple animated schematic of a tibial surgical guide with four cutting planes">
+                <defs>
+                  <linearGradient id="boneGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#164e63"/><stop offset=".48" stop-color="#bae6fd"/><stop offset="1" stop-color="#0369a1"/>
+                  </linearGradient>
+                </defs>
+                <path class="bone-shape" d="M126 34 C112 58 116 82 132 101 L141 326 C143 356 130 378 142 402 C154 420 184 420 194 400 C204 378 193 354 195 326 L204 101 C221 81 225 57 210 34 C190 16 146 16 126 34 Z"/>
+                <path class="tumour-shape" d="M190 142 C220 128 248 150 244 184 C240 216 210 232 184 220 C160 209 158 156 190 142 Z"/>
+                <path class="guide-shape" d="M104 126 C142 104 218 104 256 132 L244 238 C206 262 142 262 112 238 Z"/>
+                <g class="cut-planes">
+                  <path d="M92 154 L268 138"/><path d="M96 186 L264 172"/>
+                  <path d="M100 218 L258 206"/><path d="M112 248 L246 238"/>
+                </g>
+                <line class="scan-line" x1="72" x2="288" y1="54" y2="54"/>
+              </svg>
               <figcaption>
                 <span><i class="dot bone"></i>Tibia</span>
                 <span><i class="dot tumour"></i>Tumour</span>
@@ -485,14 +492,14 @@
     <section id="timeline" class="section container">
       <div class="section-label"><span>03</span> &mdash; JOURNEY &amp; TIMELINE</div>
       <h2 class="section-title">My journey, in one timeline.</h2>
-      <p class="section-desc">Education and training, work experience, life beyond work and publications — newest first. Use the filters to see one thread at a time.</p>
 
       <div class="timeline-filters" role="group" aria-label="Filter timeline by category">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education &amp; Training</button>
+        <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education</button>
+        <button type="button" class="filter-btn" data-filter="training" aria-pressed="false">Training &amp; Courses</button>
         <button type="button" class="filter-btn" data-filter="work" aria-pressed="false">Work Experience</button>
-        <button type="button" class="filter-btn" data-filter="beyond" aria-pressed="false">Beyond Work</button>
         <button type="button" class="filter-btn" data-filter="publication" aria-pressed="false">Publications</button>
+        <button type="button" class="filter-btn" data-filter="beyond" aria-pressed="false">Beyond Work</button>
       </div>
 
       <div class="timeline" id="timeline-list">
@@ -500,10 +507,10 @@
           <svg viewBox="0 0 74 74" focusable="false"><path d="M37 37 C30 30 24 27 17 20 M37 37 C44 30 50 27 57 20 M37 37 C30 44 24 47 17 54 M37 37 C44 44 50 47 57 54"/><circle cx="37" cy="37" r="2.1"/></svg>
         </div>
         <div class="timeline-item" data-category="education" data-year="2027">
-          <div class="t-date"><span class="t-year">2027</span>Oct 2023 – Feb 2027 (expected)</div>
+          <div class="t-date"><span class="t-year">2027</span>Oct 2023 – Feb (expected)</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; MASTER'S DEGREE</span>
+            <span class="mono-tag">EDUCATION &middot; MASTER'S DEGREE</span>
             <h4>MSc in Automation Engineering and Control of Complex Systems (Biotechnology)</h4>
             <p class="t-meta">University of Catania &middot; Catania, Italy</p>
             <p class="t-desc">Recipient of the University of Catania&rsquo;s two-year merit-based scholarship, awarded to top-ranked international applicants. Focus on control systems, biomedical device prototyping and multiphysics simulation; degree taught in English.<br/>
@@ -512,7 +519,7 @@
         </div>
 
         <div class="timeline-item" data-category="work" data-year="2026">
-          <div class="t-date"><span class="t-year">2026</span>Oct 2025 – Aug 2026</div>
+          <div class="t-date"><span class="t-year">2026</span>Oct 2025 – Aug</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">WORK EXPERIENCE</span>
@@ -524,7 +531,7 @@
 
 
         <div class="timeline-item" data-category="beyond" data-year="2024">
-          <div class="t-date"><span class="t-year">2024</span>8 – 16 Aug 2024</div>
+          <div class="t-date"><span class="t-year">2024</span>8 – 16 Aug</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">BEYOND WORK &middot; ERASMUS+</span>
@@ -534,7 +541,7 @@
         </div>
 
         <div class="timeline-item same-year" data-category="beyond" data-year="2024">
-          <div class="t-date"><span class="t-year" aria-hidden="true"></span>9 – 16 Apr 2024</div>
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>9 – 16 Apr</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">BEYOND WORK &middot; ERASMUS+</span>
@@ -544,7 +551,7 @@
         </div>
 
         <div class="timeline-item" data-category="publication" data-year="2021">
-          <div class="t-date"><span class="t-year">2021</span>Dec 2021</div>
+          <div class="t-date"><span class="t-year">2021</span>Dec</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">PUBLICATIONS &middot; JOURNAL ARTICLE</span>
@@ -555,7 +562,7 @@
         </div>
 
         <div class="timeline-item" data-category="beyond" data-year="2020">
-          <div class="t-date"><span class="t-year">2020</span>Sep – Oct 2020</div>
+          <div class="t-date"><span class="t-year">2020</span>Sep – Oct</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">BEYOND WORK &middot; AUTOMOTIVE</span>
@@ -565,7 +572,7 @@
         </div>
 
         <div class="timeline-item same-year" data-category="work" data-year="2020">
-          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Dec 2019 – Mar 2020</div>
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Dec 2019 – Mar</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">WORK EXPERIENCE &middot; AUTOMOTIVE</span>
@@ -576,18 +583,18 @@
         </div>
 
 
-        <div class="timeline-item" data-category="education" data-year="2019">
-          <div class="t-date"><span class="t-year">2019</span>2019</div>
+        <div class="timeline-item" data-category="training" data-year="2019">
+          <div class="t-date"><span class="t-year">2019</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>Project Control Management with MSP</h4>
             <p class="t-meta">South Industrial Management Institute</p>
           </div>
         </div>
 
         <div class="timeline-item same-year" data-category="work" data-year="2019">
-          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Aug – Dec 2019</div>
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Aug – Dec</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">WORK EXPERIENCE &middot; INDUSTRY</span>
@@ -598,7 +605,7 @@
         </div>
 
         <div class="timeline-item same-year" data-category="work" data-year="2019">
-          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Feb – Aug 2019</div>
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Feb – Aug</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">WORK EXPERIENCE &middot; INDUSTRY</span>
@@ -609,10 +616,10 @@
         </div>
 
         <div class="timeline-item same-year" data-category="education" data-year="2019">
-          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Sep 2014 – Jun 2019</div>
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Sep 2014 – Jun</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; BACHELOR'S DEGREE</span>
+            <span class="mono-tag">EDUCATION &middot; BACHELOR'S DEGREE</span>
             <h4>BSc in Electrical Engineering — Control</h4>
             <p class="t-meta">Hormozgan University &middot; Bandar Abbas, Iran</p>
             <p class="t-desc">Ranked 1st in 2018 and 2nd in 2015 and 2019 among Control Engineering semester cohorts.<br/>
@@ -621,18 +628,18 @@
         </div>
 
 
-        <div class="timeline-item" data-category="education" data-year="2018">
-          <div class="t-date"><span class="t-year">2018</span>2018</div>
+        <div class="timeline-item" data-category="training" data-year="2018">
+          <div class="t-date"><span class="t-year">2018</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ROBOTICS</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>Robotics</h4>
             <p class="t-meta">Hormozgan University</p>
           </div>
         </div>
 
         <div class="timeline-item" data-category="work" data-year="2017">
-          <div class="t-date"><span class="t-year">2017</span>Jul – Aug 2017</div>
+          <div class="t-date"><span class="t-year">2017</span>Jul – Aug</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
             <span class="mono-tag">WORK EXPERIENCE &middot; INTERNSHIP</span>
@@ -643,51 +650,51 @@
         </div>
 
         <div class="timeline-item" data-category="education" data-year="2016">
-          <div class="t-date"><span class="t-year">2016</span>Jul – Aug 2016</div>
+          <div class="t-date"><span class="t-year">2016</span>Jul – Aug</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; VISITING TERM</span>
+            <span class="mono-tag">EDUCATION &middot; VISITING TERM</span>
             <h4>Visiting Summer Student</h4>
             <p class="t-meta">University of Yazd &middot; Yazd, Iran</p>
             <p class="t-desc">General coursework during a summer visiting term, with credits transferred toward my BSc at Hormozgan University.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education" data-year="2015">
-          <div class="t-date"><span class="t-year">2015</span>2015</div>
+        <div class="timeline-item" data-category="training" data-year="2015">
+          <div class="t-date"><span class="t-year">2015</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; PROGRAMMING</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>Fundamentals of Applied Programming (C#)</h4>
             <p class="t-meta">South Industrial Management Institute</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education" data-year="2014">
-          <div class="t-date"><span class="t-year">2014</span>2014</div>
+        <div class="timeline-item" data-category="training" data-year="2014">
+          <div class="t-date"><span class="t-year">2014</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ENTREPRENEURSHIP</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>Knowledge-Based Companies and Entrepreneurship</h4>
             <p class="t-meta">Hormozgan Province Science &amp; Technology Park</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education" data-year="2013">
-          <div class="t-date"><span class="t-year">2013</span>2013</div>
+        <div class="timeline-item" data-category="training" data-year="2013">
+          <div class="t-date"><span class="t-year">2013</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; LANGUAGE</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>English Diploma</h4>
             <p class="t-meta">Iran Language Institute</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education" data-year="2012">
-          <div class="t-date"><span class="t-year">2012</span>2012</div>
+        <div class="timeline-item" data-category="training" data-year="2012">
+          <div class="t-date"><span class="t-year">2012</span> </div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ROBOTICS</span>
+            <span class="mono-tag">TRAINING &amp; COURSES</span>
             <h4>Student Robotics, First and Second Terms</h4>
             <p class="t-meta">Arad Robotic Industries</p>
           </div>

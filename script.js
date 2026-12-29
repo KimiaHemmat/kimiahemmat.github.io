@@ -96,18 +96,18 @@
      Soft, clean, code-drawn network: irregular soma hubs, dendrites,
      curved axons, synaptic boutons and gentle pulses. No mouse trail. */
   (function heroNeuronNetwork() {
-  var stage=document.getElementById('hero'),canvas=document.getElementById('hero-network');if(!stage||!canvas)return;var ctx=canvas.getContext('2d');
+  var stage=document.body,canvas=document.getElementById('hero-network');if(!stage||!canvas)return;var ctx=canvas.getContext('2d');
   var reduced=reducedMotion;
-  var W=0,H=0,DPR=1,nodes=[],edges=[],mouse={x:-999,y:-999};
+  var W=0,H=0,DPR=1,nodes=[],edges=[],mouse={x:-999,y:-999},rafStarted=false;
   function seeded(seed){let s=seed;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
   function build(){
-   const r=stage.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
+   W=window.innerWidth;H=window.innerHeight;DPR=Math.min(2,devicePixelRatio||1);
    canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
    const rand=seeded(20261229);nodes=[];
    const hubs=[[.13,.24],[.30,.48],[.47,.30],[.58,.62],[.20,.78],[.68,.18]];
    hubs.forEach((h,i)=>nodes.push({x:h[0]*W,y:h[1]*H,r:5.2+rand()*2.2,hub:true,warm:i===4,phase:rand()*6.28,drift:rand()*6.28}));
-   for(let i=0;i<56;i++){
-     const x=Math.pow(rand(),.88)*W*.78,y=rand()*H;
+   for(let i=0;i<78;i++){
+     const x=rand()*W,y=rand()*H;
      nodes.push({x,y,r:.8+Math.pow(rand(),2.4)*3.4,hub:false,warm:rand()<.07,phase:rand()*6.28,drift:rand()*6.28});
    }
    edges=[];
@@ -121,13 +121,13 @@
    if(reduced)return{x:n.x,y:n.y};
    const depth=n.hub?1:.45+n.r*.16;return{x:n.x+Math.sin(now*.00024+n.drift)*4.2*depth,y:n.y+Math.cos(now*.00021+n.drift)*3.4*depth};
   }
-  function fade(x){return x>W*.62?Math.max(.12,1-(x-W*.62)/(W*.22)):1}
+  function fade(x){return .72}
   function prox(x,y){return mouse.x<-100?0:Math.max(0,1-Math.hypot(x-mouse.x,y-mouse.y)/240)}
   function draw(now){
    ctx.clearRect(0,0,W,H);ctx.lineCap='round';
    edges.forEach(e=>{
      const a=pos(e.a,now),b=pos(e.b,now),p=Math.max(prox(a.x,a.y),prox(b.x,b.y));
-     const wave=(Math.sin(now*.0016-e.d*.018)+1)/2;const alpha=(.035+(1-e.d/(W*.24))*.11+wave*.055+p*.14)*Math.min(fade(a.x),fade(b.x));
+     const wave=(Math.sin(now*.0016-e.d*.018)+1)/2;const alpha=(.025+(1-e.d/(W*.24))*.075+wave*.03+p*.07)*Math.min(fade(a.x),fade(b.x));
      const bend=Math.sin(e.phase*6.28)*e.d*.10,cx=(a.x+b.x)/2-(b.y-a.y)/Math.max(1,e.d)*bend,cy=(a.y+b.y)/2+(b.x-a.x)/Math.max(1,e.d)*bend;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(cx,cy,b.x,b.y);
      ctx.strokeStyle=`rgba(125,211,252,${alpha})`;ctx.lineWidth=e.a.hub||e.b.hub?1.05:.62;ctx.stroke();
      if(e.a.hub||e.b.hub){[.28,.52,.76].forEach(u=>{const x=(1-u)*(1-u)*a.x+2*(1-u)*u*cx+u*u*b.x,y=(1-u)*(1-u)*a.y+2*(1-u)*u*cy+u*u*b.y;ctx.fillStyle=`rgba(165,243,252,${alpha*.75})`;ctx.beginPath();ctx.arc(x,y,1.15,0,6.283);ctx.fill();});}
@@ -144,9 +144,9 @@
        const ex=c.x+Math.cos(ang)*len,ey=c.y+Math.sin(ang)*len;
        const mx=c.x+Math.cos(ang+.35)*len*.55,my=c.y+Math.sin(ang+.35)*len*.55;
        ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.quadraticCurveTo(mx,my,ex,ey);
-       ctx.strokeStyle=`rgba(125,211,252,${.09*fade(ex)})`;ctx.lineWidth=.85;ctx.stroke();
+       ctx.strokeStyle=`rgba(125,211,252,${.07*fade(ex)})`;ctx.lineWidth=.85;ctx.stroke();
        ctx.beginPath();ctx.moveTo(ex,ey);ctx.quadraticCurveTo(ex+Math.cos(ang-.5)*12,ey+Math.sin(ang-.5)*12,ex+Math.cos(ang-.75)*20,ey+Math.sin(ang-.75)*20);
-       ctx.strokeStyle=`rgba(125,211,252,${.055*fade(ex)})`;ctx.lineWidth=.6;ctx.stroke();
+       ctx.strokeStyle=`rgba(125,211,252,${.04*fade(ex)})`;ctx.lineWidth=.6;ctx.stroke();
      }
    });
    nodes.forEach(n=>{
@@ -154,7 +154,7 @@
      const r=n.r+near*1.8+pulse*(n.hub?.55:.25),a=fade(p.x);
      const color=n.warm?'251,146,60':'56,189,248',core=n.warm?'255,237,213':'240,249,255';
      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*5.2);
-     g.addColorStop(0,`rgba(${core},${(.72)*a})`);g.addColorStop(.22,`rgba(${color},${(.34+near*.22)*a})`);g.addColorStop(1,`rgba(${color},0)`);
+     g.addColorStop(0,`rgba(${core},${(.55)*a})`);g.addColorStop(.22,`rgba(${color},${(.26+near*.14)*a})`);g.addColorStop(1,`rgba(${color},0)`);
      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*4.1,0,6.283);ctx.fill();
      ctx.fillStyle=`rgba(${core},${a})`;
      if(n.hub){
@@ -164,10 +164,10 @@
        ctx.fillStyle=`rgba(8,47,73,${.55*a})`;ctx.beginPath();ctx.ellipse(p.x-r*.12,p.y-r*.08,r*.30,r*.23,n.phase,0,6.283);ctx.fill();
      }else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,r*.48),0,6.283);ctx.fill();}
    });
-   if(!reduced)requestAnimationFrame(draw);
+   if(!reduced&&!rafStarted){rafStarted=true;requestAnimationFrame(function loop(t){draw(t);requestAnimationFrame(loop);});}
   }
-  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;if(reduced)draw(performance.now())});
-  stage.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999;if(reduced)draw(performance.now())});
+  window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(reduced)draw(performance.now())});
+  document.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999;if(reduced)draw(performance.now())});
   resizeCallbacks.push(build);build();
   })();
 

@@ -21,9 +21,6 @@
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
 
-  <!-- Interactive neuron–circuit background -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
   <header class="navbar-wrapper">
     <nav class="navbar" aria-label="Main">
       <a href="#top" class="brand brand-k-effect" aria-label="Kimia Hemmat — back to top">
@@ -35,6 +32,7 @@
             <circle cx="10" cy="29" r="2.1" fill="#38BDF8"/>
             <circle cx="26" cy="8" r="2.1" fill="#60A5FA"/>
             <circle cx="26" cy="28" r="2.1" fill="#60A5FA"/>
+            <path class="k-spark-lines" d="M10 18L4.8 13.8M10 18L15.2 13.2M10 18L5 22.6M10 18L15.6 23.2" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round"/>
             <circle class="k-junction" cx="10" cy="18" r="2.4" fill="#070B14" stroke="#38BDF8" stroke-width="1.7"/>
             <circle class="k-spark-dot" cx="10" cy="18" r="1.5" fill="#E0F2FE"/>
           </svg>
@@ -52,9 +50,8 @@
       <div class="nav-links" id="nav-links">
         <a href="#projects"><span>01</span> PROJECTS</a>
         <a href="#skills"><span>02</span> SKILLS</a>
-        <a href="#beyond"><span>03</span> BEYOND THE LAB</a>
-        <a href="#timeline"><span>04</span> TIMELINE</a>
-        <a href="#contact"><span>05</span> CONTACT</a>
+        <a href="#timeline"><span>03</span> TIMELINE</a>
+        <a href="#contact"><span>04</span> CONTACT</a>
       </div>
 
       <a href="Kimia_Hemmat_CV.pdf" download class="btn-cv-nav">&darr; CV</a>
@@ -63,7 +60,15 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero container">
+    <section class="hero" id="hero">
+      <div class="hero-bg hero-bg-dim" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg-bright" aria-hidden="true"></div>
+      <canvas class="hero-pulses" id="hero-pulses" aria-hidden="true"></canvas>
+      <span class="hero-tag hero-tag-cm" aria-hidden="true">C<sub>m</sub> &middot; membrane capacitance</span>
+      <span class="hero-tag hero-tag-gion" aria-hidden="true">g<sub>ion</sub> &middot; ion conductance</span>
+      <span class="hero-tag hero-tag-isyn" aria-hidden="true">I<sub>syn</sub> &middot; synaptic current</span>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="hero-inner container">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="pill-badge">
@@ -93,9 +98,14 @@
           </div>
         </div>
 
-        <div class="hero-photo" aria-hidden="false">
-          <img src="kimia-hemmat-portrait.png" width="800" height="1000"
-     alt="Portrait of Kimia Hemmat" fetchpriority="high" />
+        <div class="hero-photo">
+          <svg class="portrait-traces" viewBox="0 0 420 430" aria-hidden="true" focusable="false">
+            <path d="M70 330 C48 286 52 238 28 196 M350 330 C374 286 368 238 392 196 M92 382 C128 356 160 366 196 344 M328 382 C292 356 260 366 224 344"/>
+            <circle cx="28" cy="196" r="2.4"/><circle cx="392" cy="196" r="2.4"/>
+            <circle cx="196" cy="344" r="2"/><circle cx="224" cy="344" r="2"/>
+          </svg>
+          <img src="kimia-hemmat-portrait.png" width="560" height="700"
+               alt="Portrait of Kimia Hemmat" fetchpriority="high" />
         </div>
       </div>
 
@@ -160,20 +170,21 @@
           <div class="eq-pill">e = r &minus; y</div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 01 Projects -->
     <section id="projects" class="section container">
       <div class="section-label"><span>01</span> &mdash; FEATURED PROJECTS</div>
       <h2 class="section-title">Selected work.</h2>
-      <p class="section-desc">Core research across nonlinear control, experimental signal characterization, and industrial automation. Select a project to see its animation and explanation. Animations marked illustrative are visualisations, not measured recordings.</p>
+      <p class="section-desc">Selected work in chronological order, newest first — from nonlinear control and biomedical engineering to industrial automation. Select a project to see its animation and explanation. Animations marked illustrative are visualisations, not measured recordings.</p>
 
       <div class="project-list">
       <article class="project-item" id="project-thesis">
         <h3 class="project-heading">
           <button type="button" class="project-toggle" id="toggle-thesis" aria-expanded="false" aria-controls="panel-thesis">
             <span class="project-toggle-main">
-              <span class="mono-tag">P.01 &middot; M.SC. THESIS &middot; IN PROGRESS</span>
+              <span class="mono-tag">P.01 &middot; M.SC. THESIS &middot; 2026&ndash;27 &middot; IN PROGRESS</span>
               <span class="project-title">Classical vs. ML &amp; DL Methods for Nonlinear Dynamics</span>
               <span class="project-summary">Manual vs Bayesian-optimized PID, and ML dynamics predictors, on a torque-actuated pendulum.</span>
             </span>
@@ -220,11 +231,110 @@
 
         </div>
       </article>
+      <article class="project-item" id="project-surgical">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-surgical" aria-expanded="false" aria-controls="panel-surgical">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.02 &middot; BIOMEDICAL &middot; ADDITIVE MANUFACTURING &middot; 2024/25</span>
+              <span class="project-title">Tibial Osteosarcoma Surgical Guide — Case Study</span>
+              <span class="project-summary">SLA, LCD and FDM routes compared for a training-only surgical guide — process, material and cost.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-surgical" role="region" aria-labelledby="toggle-surgical" hidden>
+
+          <div class="surgical-layout">
+            <figure class="surgical-figure">
+              <img src="surgical-guide.webp" width="610" height="1064" loading="lazy"
+                   alt="Training model of a tibial osteosarcoma with the translucent surgical guide fitted around the bone and tumour" />
+              <figcaption>
+                <span><i class="dot bone"></i>Tibia</span>
+                <span><i class="dot tumour"></i>Tumour</span>
+                <span><i class="dot guide"></i>Surgical guide</span>
+              </figcaption>
+            </figure>
+            <div class="surgical-copy">
+              <p>For a tibial osteosarcoma training kit, I compared SLA, LCD resin and FDM manufacturing routes for a patient-specific surgical guide — process, material, supports and cost. The cost model put an SLA guide at $739 per unit at 1,000 kits a year, dominated by labour; a redesigned production scenario brought it to about $110. Training model only — no clinical use.</p>
+              <div class="metric-row surgical-metrics">
+                <div><strong>1.5–2 cm</strong><span>safety margin</span></div>
+                <div><strong>4</strong><span>cutting planes</span></div>
+                <div><strong>$739 → ~$110</strong><span>cost scenario</span></div>
+              </div>
+              <div class="tech-tags tags-left"><span>Meshmixer</span><span>SLA / LCD / FDM</span><span>Cost Modelling</span></div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-ecg">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-ecg" aria-expanded="false" aria-controls="panel-ecg">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.03 &middot; BIOMEDICAL SIGNAL &middot; 2025</span>
+              <span class="project-title">ECG &amp; PCG Analysis During Stress Test</span>
+              <span class="project-summary">Cardiac signal filtering and feature extraction under graded exercise.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-ecg" role="region" aria-labelledby="toggle-ecg" hidden>
+
+
+        <canvas id="ecg-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animated ECG trace with heart-sound markers, representing cardiac signal analysis during a graded exercise stress test."></canvas>
+        <p>Filtering and noise-reduction pipelines with time- and frequency-domain features to evaluate cardiac response under graded exercise. Illustrative trace.</p>
+        <div class="tech-tags tags-left"><span>MATLAB</span><span>ECG / PCG</span><span>Feature Extraction</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-micro">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-micro" aria-expanded="false" aria-controls="panel-micro">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.04 &middot; MULTIPHYSICS &middot; COMSOL &middot; 2025</span>
+              <span class="project-title">Microfluidic Two-Phase Flow Device</span>
+              <span class="project-summary">Microchannel design and two-phase flow simulation in COMSOL Multiphysics.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-micro" role="region" aria-labelledby="toggle-micro" hidden>
+
+
+        <canvas id="micro-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animation of droplets of one fluid moving through a microchannel in another fluid, representing COMSOL two-phase flow simulation."></canvas>
+        <p>Designed a microchannel system and simulated two-phase flow behaviour in COMSOL Multiphysics. Illustrative animation.</p>
+        <div class="tech-tags tags-left"><span>COMSOL</span><span>Microfluidics</span><span>Multiphysics</span></div>
+
+        </div>
+      </article>
+      <article class="project-item" id="project-eeg">
+        <h3 class="project-heading">
+          <button type="button" class="project-toggle" id="toggle-eeg" aria-expanded="false" aria-controls="panel-eeg">
+            <span class="project-toggle-main">
+              <span class="mono-tag">P.05 &middot; NEURO &middot; MATLAB &middot; 2024</span>
+              <span class="project-title">Brain Signal Processing (EEG)</span>
+              <span class="project-summary">EEG preprocessing and time-frequency analysis in MATLAB.</span>
+            </span>
+            <span class="project-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="project-panel" id="panel-eeg" role="region" aria-labelledby="toggle-eeg" hidden>
+
+
+        <canvas id="eeg-canvas" class="mini-canvas" role="img"
+          aria-label="Illustrative animated multi-channel EEG traces with a time-frequency spectrogram, representing EEG preprocessing and analysis in MATLAB."></canvas>
+        <p>MATLAB preprocessing and time-frequency analysis of EEG to identify neural activation patterns associated with cognitive and sensory stimuli. Illustrative trace.</p>
+        <div class="tech-tags tags-left"><span>MATLAB</span><span>EEG</span><span>Time-Frequency</span></div>
+
+        </div>
+      </article>
       <article class="project-item" id="project-shear">
         <h3 class="project-heading">
           <button type="button" class="project-toggle" id="toggle-shear" aria-expanded="false" aria-controls="panel-shear">
             <span class="project-toggle-main">
-              <span class="mono-tag">P.02 &middot; EXPERIMENTAL RESEARCH &middot; 2024</span>
+              <span class="mono-tag">P.06 &middot; EXPERIMENTAL RESEARCH &middot; JUL 2024</span>
               <span class="project-title">Floating MEMS&ndash;TEG Platform: Shear-Stress Energy Harvesting</span>
               <span class="project-summary">Floating MEMS–TEG platform measured under three wave conditions, analysed with FFT and PSD.</span>
             </span>
@@ -266,7 +376,7 @@
         <h3 class="project-heading">
           <button type="button" class="project-toggle" id="toggle-plc" aria-expanded="false" aria-controls="panel-plc">
             <span class="project-toggle-main">
-              <span class="mono-tag">P.03 &middot; B.SC. THESIS &middot; 2019</span>
+              <span class="mono-tag">P.07 &middot; B.SC. THESIS &middot; 2019</span>
               <span class="project-title">Industrial PLC Systems — Siemens TIA Portal</span>
               <span class="project-summary">Siemens S7-400/S7-300 boiler, level, bottle-filling and chemical-mixture systems in TIA Portal.</span>
             </span>
@@ -295,102 +405,11 @@
 
         </div>
       </article>
-      <article class="project-item" id="project-surgical">
-        <h3 class="project-heading">
-          <button type="button" class="project-toggle" id="toggle-surgical" aria-expanded="false" aria-controls="panel-surgical">
-            <span class="project-toggle-main">
-              <span class="mono-tag">BIOMEDICAL &middot; ADDITIVE MANUFACTURING &middot; 2024/2025</span>
-              <span class="project-title">Tibial Osteosarcoma Surgical Guide — Case Study</span>
-              <span class="project-summary">SLA, LCD and FDM routes compared for a training-only surgical guide — process, material and cost.</span>
-            </span>
-            <span class="project-chevron" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="project-panel" id="panel-surgical" role="region" aria-labelledby="toggle-surgical" hidden>
-
-          <!-- ============================================================
-               KIMIA: put your surgical-guide image/design here.
-               Replace the .image-slot div below with e.g.
-               <img class="project-img" src="images/your-image.jpg"
-                    alt="Tibial osteosarcoma surgical guide" loading="lazy" />
-               ============================================================ -->
-          <div class="image-slot" role="img" aria-label="Placeholder for Kimia's surgical-guide design image">
-            <span>Surgical-guide design image</span>
-            <small>to be added</small>
-          </div>
-        <p>For a tibial osteosarcoma training kit, I compared SLA, LCD resin and FDM manufacturing routes for a patient-specific surgical guide — process, material, supports and cost. The cost model put an SLA guide at $739 per unit at 1,000 kits a year, dominated by labour; a redesigned production scenario brought it to about $110. Training model only — no clinical use.</p>
-        <div class="tech-tags tags-left"><span>Meshmixer</span><span>SLA / LCD / FDM</span><span>Cost Modelling</span></div>
-
-        </div>
-      </article>
-      <article class="project-item" id="project-ecg">
-        <h3 class="project-heading">
-          <button type="button" class="project-toggle" id="toggle-ecg" aria-expanded="false" aria-controls="panel-ecg">
-            <span class="project-toggle-main">
-              <span class="mono-tag">BIOMEDICAL &middot; SIGNAL</span>
-              <span class="project-title">ECG &amp; PCG Analysis During Stress Test</span>
-              <span class="project-summary">Cardiac signal filtering and feature extraction under graded exercise.</span>
-            </span>
-            <span class="project-chevron" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="project-panel" id="panel-ecg" role="region" aria-labelledby="toggle-ecg" hidden>
-
-
-        <canvas id="ecg-canvas" class="mini-canvas" role="img"
-          aria-label="Illustrative animated ECG trace with heart-sound markers, representing cardiac signal analysis during a graded exercise stress test."></canvas>
-        <p>Filtering and noise-reduction pipelines with time- and frequency-domain features to evaluate cardiac response under graded exercise. Illustrative trace.</p>
-        <div class="tech-tags tags-left"><span>MATLAB</span><span>ECG / PCG</span><span>Feature Extraction</span></div>
-
-        </div>
-      </article>
-      <article class="project-item" id="project-eeg">
-        <h3 class="project-heading">
-          <button type="button" class="project-toggle" id="toggle-eeg" aria-expanded="false" aria-controls="panel-eeg">
-            <span class="project-toggle-main">
-              <span class="mono-tag">NEURO &middot; MATLAB</span>
-              <span class="project-title">Brain Signal Processing (EEG)</span>
-              <span class="project-summary">EEG preprocessing and time-frequency analysis in MATLAB.</span>
-            </span>
-            <span class="project-chevron" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="project-panel" id="panel-eeg" role="region" aria-labelledby="toggle-eeg" hidden>
-
-
-        <canvas id="eeg-canvas" class="mini-canvas" role="img"
-          aria-label="Illustrative animated multi-channel EEG traces with a time-frequency spectrogram, representing EEG preprocessing and analysis in MATLAB."></canvas>
-        <p>MATLAB preprocessing and time-frequency analysis of EEG to identify neural activation patterns associated with cognitive and sensory stimuli. Illustrative trace.</p>
-        <div class="tech-tags tags-left"><span>MATLAB</span><span>EEG</span><span>Time-Frequency</span></div>
-
-        </div>
-      </article>
-      <article class="project-item" id="project-micro">
-        <h3 class="project-heading">
-          <button type="button" class="project-toggle" id="toggle-micro" aria-expanded="false" aria-controls="panel-micro">
-            <span class="project-toggle-main">
-              <span class="mono-tag">MULTIPHYSICS &middot; COMSOL</span>
-              <span class="project-title">Microfluidic Two-Phase Flow Device</span>
-              <span class="project-summary">Microchannel design and two-phase flow simulation in COMSOL Multiphysics.</span>
-            </span>
-            <span class="project-chevron" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="project-panel" id="panel-micro" role="region" aria-labelledby="toggle-micro" hidden>
-
-
-        <canvas id="micro-canvas" class="mini-canvas" role="img"
-          aria-label="Illustrative animation of droplets of one fluid moving through a microchannel in another fluid, representing COMSOL two-phase flow simulation."></canvas>
-        <p>Designed a microchannel system and simulated two-phase flow behaviour in COMSOL Multiphysics. Illustrative animation.</p>
-        <div class="tech-tags tags-left"><span>COMSOL</span><span>Microfluidics</span><span>Multiphysics</span></div>
-
-        </div>
-      </article>
       <article class="project-item" id="project-early">
         <h3 class="project-heading">
           <button type="button" class="project-toggle" id="toggle-early" aria-expanded="false" aria-controls="panel-early">
             <span class="project-toggle-main">
-              <span class="mono-tag">EARLY CONTROL &amp; OPTIMIZATION &middot; 2018</span>
+              <span class="mono-tag">P.08 &middot; EARLY CONTROL &amp; OPTIMIZATION &middot; 2018</span>
               <span class="project-title">MATLAB Control Studies</span>
               <span class="project-summary">PID simulation, modern control analysis and genetic-algorithm optimization in MATLAB.</span>
             </span>
@@ -462,71 +481,29 @@
       </div>
     </section>
 
-    <!-- 03 Beyond the lab -->
-    <section id="beyond" class="section container">
-      <div class="section-label"><span>03</span> &mdash; BEYOND THE LAB</div>
-      <h2 class="section-title">More about me.</h2>
-      <p class="section-desc">This site is for getting to know me, not only my academic side — so the older certificates, the Erasmus+ projects and the hands-on automotive work stay.</p>
-
-      <div class="bento-two">
-        <div class="glass-card">
-          <span class="mono-tag">CERTIFICATES &amp; TRAINING</span>
-          <ul class="clean-list">
-            <li><strong>Project Control Management with MSP</strong> &mdash; South Industrial Management Institute, 2019</li>
-            <li><strong>Robotics</strong> &mdash; Hormozgan University, 2018</li>
-            <li><strong>Fundamentals of Applied Programming (C#)</strong> &mdash; South Industrial Management Institute, 2015</li>
-            <li><strong>Knowledge-Based Companies and Entrepreneurship</strong> &mdash; Hormozgan Province Science &amp; Technology Park, 2014</li>
-            <li><strong>English Diploma</strong> &mdash; Iran Language Institute, 2013</li>
-            <li><strong>Student Robotics, First and Second Terms</strong> &mdash; Arad Robotic Industries, 2012</li>
-          </ul>
-        </div>
-
-        <div class="glass-card">
-          <span class="mono-tag">ERASMUS+ PROJECTS</span>
-          <ul class="clean-list">
-            <li><strong>Tomorrow Is Today</strong> &mdash; Poland, 9&ndash;16 April 2024</li>
-            <li><strong>Speak Up, Make a Difference, Stop Bullying</strong> &mdash; Hungary, 8&ndash;16 August 2024</li>
-          </ul>
-
-          <div class="interests-wrap">
-            <span class="mono-tag block-tag">HANDS-ON AUTOMOTIVE</span>
-            <ul class="clean-list">
-              <li><strong>Specialized Car Repair Trainee</strong> &mdash; Carfix Repair Shop, Shiraz, Dec 2019 &ndash; Mar 2020. Car-problem diagnosis with smart devices and initial car services.</li>
-              <li><strong>Classic Car Renovating</strong> &mdash; Shiraz, Sep &ndash; Oct 2020</li>
-            </ul>
-          </div>
-
-          <div class="interests-wrap">
-            <span class="mono-tag block-tag">INTERESTS</span>
-            <div class="tech-tags tags-left">
-              <span>AI &amp; ML</span><span>Neuroscience</span><span>Control Systems</span>
-              <span>Astronomy</span><span>Yoga</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 Timeline -->
+    <!-- 03 Timeline -->
     <section id="timeline" class="section container">
-      <div class="section-label"><span>04</span> &mdash; JOURNEY &amp; TIMELINE</div>
-      <h2 class="section-title">Education, experience &amp; research.</h2>
-      <p class="section-desc">Ordered by end date, newest first.</p>
+      <div class="section-label"><span>03</span> &mdash; JOURNEY &amp; TIMELINE</div>
+      <h2 class="section-title">My journey, in one timeline.</h2>
+      <p class="section-desc">Education and training, work experience, life beyond work and publications — newest first. Use the filters to see one thread at a time.</p>
 
       <div class="timeline-filters" role="group" aria-label="Filter timeline by category">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education</button>
-        <button type="button" class="filter-btn" data-filter="experience" aria-pressed="false">Experience</button>
-        <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research &amp; Pubs</button>
-        <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Beyond the Lab</button>
+        <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education &amp; Training</button>
+        <button type="button" class="filter-btn" data-filter="work" aria-pressed="false">Work Experience</button>
+        <button type="button" class="filter-btn" data-filter="beyond" aria-pressed="false">Beyond Work</button>
+        <button type="button" class="filter-btn" data-filter="publication" aria-pressed="false">Publications</button>
       </div>
 
-      <div class="timeline">
-        <div class="timeline-item" data-category="education">
+      <div class="timeline" id="timeline-list">
+        <div class="timeline-mouse-light" id="timeline-mouse-light" aria-hidden="true">
+          <svg viewBox="0 0 74 74" focusable="false"><path d="M37 37 C30 30 24 27 17 20 M37 37 C44 30 50 27 57 20 M37 37 C30 44 24 47 17 54 M37 37 C44 44 50 47 57 54"/><circle cx="37" cy="37" r="2.1"/></svg>
+        </div>
+        <div class="timeline-item" data-category="education" data-year="2027">
           <div class="t-date"><span class="t-year">2027</span>Oct 2023 – Feb 2027 (expected)</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &middot; MASTER'S</span>
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; MASTER'S DEGREE</span>
             <h4>MSc in Automation Engineering and Control of Complex Systems (Biotechnology)</h4>
             <p class="t-meta">University of Catania &middot; Catania, Italy</p>
             <p class="t-desc">Recipient of the University of Catania&rsquo;s two-year merit-based scholarship, awarded to top-ranked international applicants. Focus on control systems, biomedical device prototyping and multiphysics simulation; degree taught in English.<br/>
@@ -534,107 +511,108 @@
           </div>
         </div>
 
-        <div class="timeline-item" data-category="experience">
+        <div class="timeline-item" data-category="work" data-year="2026">
           <div class="t-date"><span class="t-year">2026</span>Oct 2025 – Aug 2026</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EXPERIENCE &middot; WORK</span>
+            <span class="mono-tag">WORK EXPERIENCE</span>
             <h4>International Student Tutor</h4>
             <p class="t-meta">University of Catania &middot; Catania, Italy</p>
             <p class="t-desc">Assisted international students with enrollment, university registration and Italian residency procedures, coordinating with university departments and offices.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="research">
-          <div class="t-date"><span class="t-year">2026</span>2024 – 2026</div>
-          <div class="t-node" aria-hidden="true"></div>
-          <div class="t-card">
-            <span class="mono-tag">RESEARCH &middot; M.SC. PROJECTS</span>
-            <h4>MEMS-TEG, Biomedical Signals &amp; Multiphysics</h4>
-            <p class="t-meta">University of Catania &middot; Catania, Italy</p>
-            <p class="t-desc">Floating MEMS&ndash;TEG platform with FFT/PSD spectral analysis, ECG/PCG stress-test signal analysis, EEG time-frequency analysis in MATLAB, COMSOL microfluidic two-phase flow simulation, and a tibial surgical-guide additive-manufacturing case study.</p>
-          </div>
-        </div>
 
-        <div class="timeline-item" data-category="personal">
+        <div class="timeline-item" data-category="beyond" data-year="2024">
           <div class="t-date"><span class="t-year">2024</span>8 – 16 Aug 2024</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">ERASMUS+</span>
+            <span class="mono-tag">BEYOND WORK &middot; ERASMUS+</span>
             <h4>Speak Up, Make a Difference, Stop Bullying</h4>
             <p class="t-meta">Hungary</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="personal">
-          <div class="t-date"><span class="t-year">2024</span>9 – 16 Apr 2024</div>
+        <div class="timeline-item same-year" data-category="beyond" data-year="2024">
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>9 – 16 Apr 2024</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">ERASMUS+</span>
+            <span class="mono-tag">BEYOND WORK &middot; ERASMUS+</span>
             <h4>Tomorrow Is Today</h4>
             <p class="t-meta">Poland</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="research">
+        <div class="timeline-item" data-category="publication" data-year="2021">
           <div class="t-date"><span class="t-year">2021</span>Dec 2021</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">PUBLICATION &middot; JOURNAL</span>
+            <span class="mono-tag">PUBLICATIONS &middot; JOURNAL ARTICLE</span>
             <h4>Optimal operation and simultaneous analysis of the electric transport systems and distributed energy resources in the smart city</h4>
             <p class="t-meta">Sustainable Cities and Society, Vol. 75, 103306 &middot; published as Kimia Hemat</p>
             <p class="t-desc"><a href="https://doi.org/10.1016/j.scs.2021.103306" target="_blank" rel="noopener" class="text-link">DOI: 10.1016/j.scs.2021.103306 &#8599;</a></p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="personal">
+        <div class="timeline-item" data-category="beyond" data-year="2020">
           <div class="t-date"><span class="t-year">2020</span>Sep – Oct 2020</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">BEYOND THE LAB &middot; AUTOMOTIVE</span>
+            <span class="mono-tag">BEYOND WORK &middot; AUTOMOTIVE</span>
             <h4>Classic Car Renovating</h4>
             <p class="t-meta">Shiraz, Iran</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="personal">
-          <div class="t-date"><span class="t-year">2020</span>Dec 2019 – Mar 2020</div>
+        <div class="timeline-item same-year" data-category="work" data-year="2020">
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Dec 2019 – Mar 2020</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">BEYOND THE LAB &middot; AUTOMOTIVE</span>
+            <span class="mono-tag">WORK EXPERIENCE &middot; AUTOMOTIVE</span>
             <h4>Specialized Car Repair Trainee</h4>
             <p class="t-meta">Carfix Repair Shop &middot; Shiraz, Iran</p>
             <p class="t-desc">Car-problem diagnosis with smart devices and initial car services.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="experience">
-          <div class="t-date"><span class="t-year">2019</span>Aug – Dec 2019</div>
+
+        <div class="timeline-item" data-category="education" data-year="2019">
+          <div class="t-date"><span class="t-year">2019</span>2019</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EXPERIENCE &middot; INDUSTRY</span>
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE</span>
+            <h4>Project Control Management with MSP</h4>
+            <p class="t-meta">South Industrial Management Institute</p>
+          </div>
+        </div>
+
+        <div class="timeline-item same-year" data-category="work" data-year="2019">
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Aug – Dec 2019</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">WORK EXPERIENCE &middot; INDUSTRY</span>
             <h4>Distribution Line Design Expert</h4>
             <p class="t-meta">Shiraz Energy Consulting Engineering Company &middot; Shiraz, Iran</p>
             <p class="t-desc">Electrical and mechanical design calculations for distribution lines.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="experience">
-          <div class="t-date"><span class="t-year">2019</span>Feb – Aug 2019</div>
+        <div class="timeline-item same-year" data-category="work" data-year="2019">
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Feb – Aug 2019</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EXPERIENCE &middot; INDUSTRY</span>
+            <span class="mono-tag">WORK EXPERIENCE &middot; INDUSTRY</span>
             <h4>Energy Expert</h4>
             <p class="t-meta">Shiraz Energy Consulting Engineering Company &middot; Shiraz, Iran</p>
             <p class="t-desc">Energy-sector engineering work, before moving to the distribution line design role.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education">
-          <div class="t-date"><span class="t-year">2019</span>Sep 2014 – Jun 2019</div>
+        <div class="timeline-item same-year" data-category="education" data-year="2019">
+          <div class="t-date"><span class="t-year" aria-hidden="true"></span>Sep 2014 – Jun 2019</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &middot; BACHELOR'S</span>
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; BACHELOR'S DEGREE</span>
             <h4>BSc in Electrical Engineering — Control</h4>
             <p class="t-meta">Hormozgan University &middot; Bandar Abbas, Iran</p>
             <p class="t-desc">Ranked 1st in 2018 and 2nd in 2015 and 2019 among Control Engineering semester cohorts.<br/>
@@ -642,33 +620,85 @@
           </div>
         </div>
 
-        <div class="timeline-item" data-category="experience">
+
+        <div class="timeline-item" data-category="education" data-year="2018">
+          <div class="t-date"><span class="t-year">2018</span>2018</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ROBOTICS</span>
+            <h4>Robotics</h4>
+            <p class="t-meta">Hormozgan University</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="work" data-year="2017">
           <div class="t-date"><span class="t-year">2017</span>Jul – Aug 2017</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EXPERIENCE &middot; INTERNSHIP</span>
+            <span class="mono-tag">WORK EXPERIENCE &middot; INTERNSHIP</span>
             <h4>Student Intern</h4>
             <p class="t-meta">Shiraz Petrochemical Complex &middot; Shiraz, Iran</p>
             <p class="t-desc">HSE inspections, instrumentation checks, and basic network monitoring under IT supervision.</p>
           </div>
         </div>
 
-        <div class="timeline-item" data-category="education">
+        <div class="timeline-item" data-category="education" data-year="2016">
           <div class="t-date"><span class="t-year">2016</span>Jul – Aug 2016</div>
           <div class="t-node" aria-hidden="true"></div>
           <div class="t-card">
-            <span class="mono-tag">EDUCATION &middot; VISITING</span>
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; VISITING TERM</span>
             <h4>Visiting Summer Student</h4>
             <p class="t-meta">University of Yazd &middot; Yazd, Iran</p>
             <p class="t-desc">General coursework during a summer visiting term, with credits transferred toward my BSc at Hormozgan University.</p>
           </div>
         </div>
+
+        <div class="timeline-item" data-category="education" data-year="2015">
+          <div class="t-date"><span class="t-year">2015</span>2015</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; PROGRAMMING</span>
+            <h4>Fundamentals of Applied Programming (C#)</h4>
+            <p class="t-meta">South Industrial Management Institute</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education" data-year="2014">
+          <div class="t-date"><span class="t-year">2014</span>2014</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ENTREPRENEURSHIP</span>
+            <h4>Knowledge-Based Companies and Entrepreneurship</h4>
+            <p class="t-meta">Hormozgan Province Science &amp; Technology Park</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education" data-year="2013">
+          <div class="t-date"><span class="t-year">2013</span>2013</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; LANGUAGE</span>
+            <h4>English Diploma</h4>
+            <p class="t-meta">Iran Language Institute</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-category="education" data-year="2012">
+          <div class="t-date"><span class="t-year">2012</span>2012</div>
+          <div class="t-node" aria-hidden="true"></div>
+          <div class="t-card">
+            <span class="mono-tag">EDUCATION &amp; TRAINING &middot; CERTIFICATE &middot; ROBOTICS</span>
+            <h4>Student Robotics, First and Second Terms</h4>
+            <p class="t-meta">Arad Robotic Industries</p>
+          </div>
+        </div>
       </div>
+
     </section>
 
-    <!-- 05 Contact -->
+    <!-- 04 Contact -->
     <section id="contact" class="section container contact-section">
-      <div class="section-label"><span>05</span> &mdash; CONTACT</div>
+      <div class="section-label"><span>04</span> &mdash; CONTACT</div>
       <h2 class="contact-title">
         Let's close<br />
         <span class="gradient-blue">the loop.</span>

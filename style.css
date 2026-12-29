@@ -244,7 +244,7 @@ section[id], main[id] { scroll-margin-top: 110px; }
   --mx: 38%;
   --my: 35%;
 }
-.site-network { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: .55; }
+.site-network { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: .72; }
 body > header, body > main, body > footer { position: relative; z-index: 1; }
 .hero-fade {
   position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: 3;
@@ -1017,3 +1017,5 @@ body > header, body > main, body > footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-name { animation: none; } }
 
 .hero-name { margin-bottom: 26px; }
+
+.hero-fade{display:none!important}

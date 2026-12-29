@@ -92,83 +92,97 @@
     });
   }
 
-  /* ================= Hero realistic neuron network =================
-     Soft, clean, code-drawn network: irregular soma hubs, dendrites,
-     curved axons, synaptic boutons and gentle pulses. No mouse trail. */
-  (function heroNeuronNetwork() {
-  var stage=document.body,canvas=document.getElementById('hero-network');if(!stage||!canvas)return;var ctx=canvas.getContext('2d');
-  var reduced=reducedMotion;
-  var W=0,H=0,DPR=1,nodes=[],edges=[],mouse={x:-999,y:-999},rafStarted=false;
-  function seeded(seed){let s=seed;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-  function build(){
-   W=window.innerWidth;H=window.innerHeight;DPR=Math.min(2,devicePixelRatio||1);
-   canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-   const rand=seeded(20261229);nodes=[];
-   const hubs=[[.13,.24],[.30,.48],[.47,.30],[.58,.62],[.20,.78],[.68,.18]];
-   hubs.forEach((h,i)=>nodes.push({x:h[0]*W,y:h[1]*H,r:5.2+rand()*2.2,hub:true,warm:i===4,phase:rand()*6.28,drift:rand()*6.28}));
-   for(let i=0;i<78;i++){
-     const x=rand()*W,y=rand()*H;
-     nodes.push({x,y,r:.8+Math.pow(rand(),2.4)*3.4,hub:false,warm:rand()<.07,phase:rand()*6.28,drift:rand()*6.28});
-   }
-   edges=[];
-   nodes.forEach((a,i)=>{
-     const near=nodes.map((b,j)=>({b,j,d:Math.hypot(a.x-b.x,a.y-b.y)})).filter(o=>o.j>i&&o.d<W*.24).sort((p,q)=>p.d-q.d).slice(0,a.hub?7:3);
-     near.forEach(o=>edges.push({a,b:o.b,d:o.d,phase:rand()}));
-   });
-   draw(performance.now());
-  }
-  function pos(n,now){
-   if(reduced)return{x:n.x,y:n.y};
-   const depth=n.hub?1:.45+n.r*.16;return{x:n.x+Math.sin(now*.00024+n.drift)*4.2*depth,y:n.y+Math.cos(now*.00021+n.drift)*3.4*depth};
-  }
-  function fade(x){return .72}
-  function prox(x,y){return mouse.x<-100?0:Math.max(0,1-Math.hypot(x-mouse.x,y-mouse.y)/240)}
-  function draw(now){
-   ctx.clearRect(0,0,W,H);ctx.lineCap='round';
-   edges.forEach(e=>{
-     const a=pos(e.a,now),b=pos(e.b,now),p=Math.max(prox(a.x,a.y),prox(b.x,b.y));
-     const wave=(Math.sin(now*.0016-e.d*.018)+1)/2;const alpha=(.025+(1-e.d/(W*.24))*.075+wave*.03+p*.07)*Math.min(fade(a.x),fade(b.x));
-     const bend=Math.sin(e.phase*6.28)*e.d*.10,cx=(a.x+b.x)/2-(b.y-a.y)/Math.max(1,e.d)*bend,cy=(a.y+b.y)/2+(b.x-a.x)/Math.max(1,e.d)*bend;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(cx,cy,b.x,b.y);
-     ctx.strokeStyle=`rgba(125,211,252,${alpha})`;ctx.lineWidth=e.a.hub||e.b.hub?1.05:.62;ctx.stroke();
-     if(e.a.hub||e.b.hub){[.28,.52,.76].forEach(u=>{const x=(1-u)*(1-u)*a.x+2*(1-u)*u*cx+u*u*b.x,y=(1-u)*(1-u)*a.y+2*(1-u)*u*cy+u*u*b.y;ctx.fillStyle=`rgba(165,243,252,${alpha*.75})`;ctx.beginPath();ctx.arc(x,y,1.15,0,6.283);ctx.fill();});}
-     if((e.a.hub||e.b.hub)&&!reduced){
-       const u=((now*.000035)+e.phase)%1,x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u;
-       ctx.globalAlpha=Math.sin(u*Math.PI)*.48*fade(x);ctx.fillStyle='#e0f2fe';ctx.shadowColor='rgba(56,189,248,.95)';ctx.shadowBlur=8;
-       ctx.beginPath();ctx.arc(x,y,2,0,6.283);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;
-     }
-   });
-   nodes.filter(n=>n.hub).forEach(n=>{
-     const c=pos(n,now);
-     for(let i=0;i<9;i++){
-       const ang=n.phase+i*0.72,len=38+((i*19)%36);
-       const ex=c.x+Math.cos(ang)*len,ey=c.y+Math.sin(ang)*len;
-       const mx=c.x+Math.cos(ang+.35)*len*.55,my=c.y+Math.sin(ang+.35)*len*.55;
-       ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.quadraticCurveTo(mx,my,ex,ey);
-       ctx.strokeStyle=`rgba(125,211,252,${.07*fade(ex)})`;ctx.lineWidth=.85;ctx.stroke();
-       ctx.beginPath();ctx.moveTo(ex,ey);ctx.quadraticCurveTo(ex+Math.cos(ang-.5)*12,ey+Math.sin(ang-.5)*12,ex+Math.cos(ang-.75)*20,ey+Math.sin(ang-.75)*20);
-       ctx.strokeStyle=`rgba(125,211,252,${.04*fade(ex)})`;ctx.lineWidth=.6;ctx.stroke();
-     }
-   });
-   nodes.forEach(n=>{
-     const p=pos(n,now),near=prox(p.x,p.y),pulse=reduced?0:(Math.sin(now*.0015+n.phase)+1)/2;
-     const r=n.r+near*1.8+pulse*(n.hub?.55:.25),a=fade(p.x);
-     const color=n.warm?'251,146,60':'56,189,248',core=n.warm?'255,237,213':'240,249,255';
-     const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*5.2);
-     g.addColorStop(0,`rgba(${core},${(.55)*a})`);g.addColorStop(.22,`rgba(${color},${(.26+near*.14)*a})`);g.addColorStop(1,`rgba(${color},0)`);
-     ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*4.1,0,6.283);ctx.fill();
-     ctx.fillStyle=`rgba(${core},${a})`;
-     if(n.hub){
-       ctx.beginPath();
-       for(let i=0;i<=10;i++){const ang=i/10*6.283,rr=r*(.72+Math.sin(ang*3+n.phase)*.13);const x=p.x+Math.cos(ang)*rr*1.18,y=p.y+Math.sin(ang)*rr*.88;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-       ctx.closePath();ctx.fill();
-       ctx.fillStyle=`rgba(8,47,73,${.55*a})`;ctx.beginPath();ctx.ellipse(p.x-r*.12,p.y-r*.08,r*.30,r*.23,n.phase,0,6.283);ctx.fill();
-     }else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,r*.48),0,6.283);ctx.fill();}
-   });
-   if(!reduced&&!rafStarted){rafStarted=true;requestAnimationFrame(function loop(t){draw(t);requestAnimationFrame(loop);});}
-  }
-  window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(reduced)draw(performance.now())});
-  document.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999;if(reduced)draw(performance.now())});
-  resizeCallbacks.push(build);build();
+    /* Brain journey background: camera moves through neural tissue on scroll */
+  (function brainJourney(){
+
+const cv=document.getElementById('hero-network'),ctx=cv.getContext('2d');
+let W,H,target=0,cam=0,seed=12345;
+const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+function resize(){W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+resize();addEventListener('resize',resize);
+function upd(){const m=document.documentElement.scrollHeight-innerHeight;target=m>0?scrollY/m:0}addEventListener('scroll',upd,{passive:true});upd();
+const cells=[],fibres=[],vesicles=[],clouds=[];
+for(let i=0;i<26;i++){const side=i%2?1:-1;cells.push({type:i%4,tint:rnd(),x:side*(.34+rnd()*.78),y:(rnd()-.5)*1.05,z:.35+i*.39,r:(i%4===0?18+rnd()*18:i%4===1?10+rnd()*12:i%4===2?12+rnd()*10:16+rnd()*16),ph:rnd()*6.28,warm:rnd()<.08,branches:Array.from({length:11},()=>({a:rnd()*6.28,l:.8+rnd()*1.5,bend:(rnd()-.5)*1.1,sub:Array.from({length:3},()=>({a:(rnd()-.5)*1.5,l:.25+rnd()*.45}))}))})}
+for(let i=0;i<70;i++){const a=rnd()*6.28,rad=.25+rnd()*1.25;fibres.push({x:Math.cos(a)*rad,y:Math.sin(a)*rad*.72,z:rnd()*10,ph:rnd()*6.28,w:.5+rnd()*1.6})}
+for(let i=0;i<260;i++){const a=rnd()*6.28,rad=.12+Math.pow(rnd(),.7)*1.35;vesicles.push({x:Math.cos(a)*rad,y:Math.sin(a)*rad*.74,z:rnd()*10,r:.5+rnd()*1.8,ph:rnd()*6.28,warm:rnd()<.04})}
+for(let i=0;i<18;i++)clouds.push({x:(rnd()-.5)*1.8,y:(rnd()-.5)*1.2,z:rnd()*10,r:90+rnd()*180,ph:rnd()*6.28});
+function proj(p,t){
+ let z=((p.z-cam*8.8)%10+10)%10;
+ const swayX=Math.sin(cam*5.2)*.035,swayY=Math.cos(cam*4.1)*.025;
+ const scale=1.18/(z+.30);
+ return{x:W/2+(p.x+swayX)*W*.47*scale,y:H/2+(p.y+swayY)*H*.47*scale,scale,z};
+}
+function fade(z){return Math.min(1,Math.max(0,(9-z)/5.2))*Math.min(1,z*2.2+.14)}
+function branch(x,y,a,len,w,alpha,depth,ph){
+ if(depth<0||len<3)return;
+ const bend=Math.sin(ph+depth)*len*.18;
+ const cx=x+Math.cos(a+.35)*len*.52,cy=y+Math.sin(a+.35)*len*.44;
+ const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len*.84;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(cx+bend*.15,cy,ex,ey);
+ ctx.strokeStyle=`rgba(147,222,253,${alpha})`;ctx.lineWidth=Math.max(.35,w);ctx.stroke();
+ // synaptic boutons
+ if(depth<2){ctx.fillStyle=`rgba(186,240,253,${alpha*1.25})`;ctx.beginPath();ctx.arc(ex,ey,Math.max(.7,w*.75),0,7);ctx.fill()}
+ branch(ex,ey,a-.48,len*.58,w*.68,alpha*.62,depth-1,ph+1.7);
+ branch(ex,ey,a+.42,len*.52,w*.62,alpha*.76,depth-1,ph+3.1);
+}
+function draw(t){
+ cam+=(target-cam)*.042;
+ ctx.clearRect(0,0,W,H);ctx.lineCap='round';
+ // soft tissue clouds
+ clouds.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
+  const r=p.r*p.scale*.55,f=fade(p.z)*.10;
+  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+  g.addColorStop(0,`rgba(56,150,210,${f})`);g.addColorStop(.55,`rgba(30,90,150,${f*.45})`);g.addColorStop(1,'rgba(20,60,110,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+ });
+ // axon fibres: long curved strands crossing depth
+ fibres.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
+  const f=fade(p.z),len=90*p.scale+40;
+  const a=Math.atan2(p.y-H/2,p.x-W/2)+Math.PI/2+Math.sin(p.ph)*.5;
+  ctx.beginPath();ctx.moveTo(p.x-Math.cos(a)*len,p.y-Math.sin(a)*len*.7);
+  ctx.quadraticCurveTo(p.x+Math.sin(p.ph+t*.0002)*24*p.scale,p.y,p.x+Math.cos(a)*len,p.y+Math.sin(a)*len*.7);
+  ctx.strokeStyle=`rgba(125,211,252,${.10*f})`;ctx.lineWidth=Math.max(.4,p.w*p.scale);ctx.stroke();
+ });
+ // vesicles / distant synapses
+ vesicles.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
+  const f=fade(p.z),r=Math.max(.45,p.r*p.scale*1.6),col=p.warm?'251,146,60':'56,189,248';
+  const pulse=.75+Math.sin(t*.0016+p.ph)*.25;
+  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4.2);
+  g.addColorStop(0,`rgba(240,249,255,${.66*f*pulse})`);g.addColorStop(.28,`rgba(${col},${.26*f})`);g.addColorStop(1,`rgba(${col},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*3.4,0,7);ctx.fill();
+ });
+ // neurons
+ cells.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(c=>{
+  if(c.z>9)return;
+  const f=fade(c.z),r=c.r*c.scale*1.5;
+  const bl=c.type===0?c.branches.slice(0,7):c.type===1?c.branches:c.type===2?c.branches.filter((b,i)=>i%5<2):c.branches.slice(0,9);
+  bl.forEach((b,i)=>{let ang=b.a+b.bend*.18,len=r*b.l*1.55;
+   if(c.type===0&&i===0){ang=-Math.PI/2;len=r*3.4} // pyramidal apical dendrite
+   if(c.type===2){ang=(i%2?0:Math.PI)+(b.bend*.22);len=r*2.5} // bipolar poles
+   if(c.type===3){ang=-Math.PI/2+(i-4)*.34;len=r*(1.7+Math.abs(i-4)*.12)} // Purkinje fan
+   branch(c.x,c.y,ang,len,Math.max(.45,r*.045),.15*f,c.type===1?2:3,c.ph+b.a)});
+  const col=c.warm?'251,146,60':'56,189,248';
+  let g=ctx.createRadialGradient(c.x-r*.25,c.y-r*.3,0,c.x,c.y,r*2.7);
+  g.addColorStop(0,`rgba(240,249,255,${.80*f})`);g.addColorStop(.3,`rgba(${col},${.34*f})`);g.addColorStop(1,`rgba(${col},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(c.x,c.y,r*2.45,0,7);ctx.fill();
+  // translucent irregular soma with membrane
+  ctx.beginPath();
+  for(let i=0;i<=18;i++){const a=i/18*6.283,rr=r*(.74+Math.sin(a*3+c.ph)*.11+Math.sin(a*5-c.ph)*.05)*(c.type===0&&Math.sin(a)<0?1.28:1),xx=c.x+Math.cos(a)*rr*(c.type===2?1.45:c.type===1?.92:1.17),yy=c.y+Math.sin(a)*rr*(c.type===2?.58:c.type===3?.78:.87);i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}
+  ctx.closePath();
+  const sg=ctx.createRadialGradient(c.x-r*.35,c.y-r*.42,r*.08,c.x,c.y,r*1.15);
+  sg.addColorStop(0,`rgba(248,253,255,${.94*f})`);sg.addColorStop(.48,`rgba(165,228,253,${.72*f})`);sg.addColorStop(1,`rgba(14,116,180,${.36*f})`);
+  ctx.fillStyle=sg;ctx.fill();ctx.strokeStyle=`rgba(224,242,254,${.38*f})`;ctx.lineWidth=Math.max(.6,r*.025);ctx.stroke();
+  // nucleus + nucleolus
+  ctx.fillStyle=`rgba(8,47,73,${.50*f})`;ctx.beginPath();ctx.ellipse(c.x-r*.1,c.y-r*.05,r*.30,r*.22,c.ph,0,7);ctx.fill();
+  ctx.fillStyle=`rgba(224,242,254,${.55*f})`;ctx.beginPath();ctx.arc(c.x-r*.16,c.y-r*.1,Math.max(1,r*.055),0,7);ctx.fill();
+  // firing pulse occasionally
+  const fire=Math.pow(Math.max(0,Math.sin(t*.00075+c.ph*3)),18);
+  if(fire>.03){ctx.strokeStyle=`rgba(186,240,253,${fire*.42*f})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(c.x,c.y,r*(1.25+fire*.55),0,7);ctx.stroke()}
+ });
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
   })();
 
   /* ================= P.01 Two torque-actuated pendulums =================

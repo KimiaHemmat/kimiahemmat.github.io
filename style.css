@@ -1048,3 +1048,11 @@ body > header, body > main, body > footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion:reduce){.footer-line{animation:none}}
 
 @media (max-width:760px){.footer-galaxy{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;text-align:left;border-top:1px solid rgba(125,211,252,.12);padding:30px 6px 38px;position:relative;z-index:1}#footer-galaxy{margin:auto;width:min(260px,86vw)}.footer-line{margin-left:auto;margin-right:auto}}
+
+.timeline-compact .timeline-item:not(.timeline-degree){display:none!important}
+.timeline-more{display:block;margin:26px auto 0;background:transparent;color:#a5f3fc;border:1px solid rgba(125,211,252,.3);border-radius:999px;padding:11px 22px;font:700 13px Inter,system-ui;letter-spacing:.04em;cursor:pointer;transition:.3s}
+.timeline-more:hover{border-color:rgba(125,211,252,.65);box-shadow:0 0 24px rgba(56,189,248,.14)}
+
+.t-range-compact{display:none}
+.timeline-compact .t-year,.timeline-compact .t-range-full{display:none!important}
+.timeline-compact .t-range-compact{display:block;color:#cbd5e1;font-weight:600;line-height:1.55}

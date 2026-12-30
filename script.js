@@ -146,7 +146,7 @@ function draw(t){
  // vesicles / distant synapses
  vesicles.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
   const f=fade(p.z),r=Math.max(.45,p.r*p.scale*1.6),col=p.warm?'251,146,60':'56,189,248';
-  const pulse=.75+Math.sin(t*.0016+p.ph)*.25;
+  const pulse=.94+Math.sin(t*.0007+p.ph)*.06;
   const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4.2);
   g.addColorStop(0,`rgba(240,249,255,${.66*f*pulse})`);g.addColorStop(.28,`rgba(${col},${.26*f})`);g.addColorStop(1,`rgba(${col},0)`);
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*3.4,0,7);ctx.fill();
@@ -175,9 +175,6 @@ function draw(t){
   // nucleus + nucleolus
   ctx.fillStyle=`rgba(8,47,73,${.50*f})`;ctx.beginPath();ctx.ellipse(c.x-r*.1,c.y-r*.05,r*.30,r*.22,c.ph,0,7);ctx.fill();
   ctx.fillStyle=`rgba(224,242,254,${.55*f})`;ctx.beginPath();ctx.arc(c.x-r*.16,c.y-r*.1,Math.max(1,r*.055),0,7);ctx.fill();
-  // firing pulse occasionally
-  const fire=Math.pow(Math.max(0,Math.sin(t*.00075+c.ph*3)),18);
-  if(fire>.03){ctx.strokeStyle=`rgba(186,240,253,${fire*.42*f})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(c.x,c.y,r*(1.25+fire*.55),0,7);ctx.stroke()}
  });
  requestAnimationFrame(draw);
 }

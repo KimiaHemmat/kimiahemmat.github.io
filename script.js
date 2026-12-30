@@ -932,6 +932,7 @@ requestAnimationFrame(draw);
     timelineMore.innerHTML = expanded ? 'Show less <span aria-hidden="true">↑</span>' : 'Show full timeline <span aria-hidden="true">↓</span>';
     updateUniqueYears();
     window.dispatchEvent(new Event('resize'));
+    if (!expanded) window.requestAnimationFrame(function () { timelineMore.scrollIntoView({ block: 'center' }); });
   }
   if (timelineMore) timelineMore.addEventListener('click', function () {
     setTimelineExpanded(timeline.classList.contains('timeline-compact'));
@@ -975,5 +976,53 @@ requestAnimationFrame(draw);
       }, reducedMotion ? 0 : 230);
     });
   });
+  /* Optional background music.
+     To add another YouTube track later, copy its video ID from the URL
+     (the part after watch?v=) and add it to this list, for example:
+     var MUSIC_TRACKS = ['mvTrljvNX9E', 'ANOTHER_VIDEO_ID'];
+     Tracks then play one after another and loop back to the first. */
+  var MUSIC_TRACKS = ['mvTrljvNX9E'];
+  var soundBtn = document.getElementById('sound-btn');
+  var soundLabel = document.getElementById('sound-label');
+  var ytPlayer = null, ytReady = false, musicPlaying = false, trackIndex = 0;
+  function setMusicUI() {
+    if (!soundBtn) return;
+    soundBtn.classList.toggle('playing', musicPlaying);
+    soundBtn.setAttribute('aria-pressed', musicPlaying ? 'true' : 'false');
+    if (soundLabel) soundLabel.textContent = musicPlaying ? 'SOUND ON' : 'SOUND';
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('youtube-player', {
+      height: '1', width: '1', videoId: MUSIC_TRACKS[0],
+      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0 },
+      events: {
+        onReady: function () { ytReady = true; ytPlayer.setVolume(35); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) {
+            trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
+            ytPlayer.loadVideoById(MUSIC_TRACKS[trackIndex]);
+          }
+        }
+      }
+    });
+  };
+  if (soundBtn) soundBtn.addEventListener('click', function () {
+    if (!window.YT || !ytReady) {
+      if (!document.getElementById('youtube-api')) {
+        var tag = document.createElement('script');
+        tag.id = 'youtube-api'; tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+      soundLabel.textContent = 'LOADING';
+      var wait = window.setInterval(function () {
+        if (ytReady) { window.clearInterval(wait); soundBtn.click(); }
+      }, 250);
+      return;
+    }
+    musicPlaying = !musicPlaying;
+    if (musicPlaying) ytPlayer.playVideo(); else ytPlayer.pauseVideo();
+    setMusicUI();
+  });
+
 })();
 

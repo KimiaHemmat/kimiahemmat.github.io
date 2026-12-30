@@ -102,7 +102,8 @@ function resize(){W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePi
 resize();addEventListener('resize',resize);
 function upd(){const m=document.documentElement.scrollHeight-innerHeight;target=m>0?scrollY/m:0}addEventListener('scroll',upd,{passive:true});upd();
 const cells=[],fibres=[],vesicles=[],clouds=[];
-for(let i=0;i<26;i++){const side=i%2?1:-1;cells.push({type:i%4,tint:rnd(),x:side*(.34+rnd()*.78),y:(rnd()-.5)*1.05,z:.35+i*.39,r:(i%4===0?18+rnd()*18:i%4===1?10+rnd()*12:i%4===2?12+rnd()*10:16+rnd()*16),ph:rnd()*6.28,warm:rnd()<.08,branches:Array.from({length:11},()=>({a:rnd()*6.28,l:.8+rnd()*1.5,bend:(rnd()-.5)*1.1,sub:Array.from({length:3},()=>({a:(rnd()-.5)*1.5,l:.25+rnd()*.45}))}))})}
+for(let i=0;i<26;i++){const side=i%2?1:-1;cells.push({visibleBranches:null,type:i%4,tint:rnd(),x:side*(.34+rnd()*.78),y:(rnd()-.5)*1.05,z:.35+i*.39,r:(i%4===0?18+rnd()*18:i%4===1?10+rnd()*12:i%4===2?12+rnd()*10:16+rnd()*16),ph:rnd()*6.28,warm:rnd()<.08,branches:Array.from({length:11},()=>({a:rnd()*6.28,l:.8+rnd()*1.5,bend:(rnd()-.5)*1.1,sub:Array.from({length:3},()=>({a:(rnd()-.5)*1.5,l:.25+rnd()*.45}))}))})}
+cells.forEach(c=>{c.visibleBranches=c.type===0?c.branches.slice(0,7):c.type===1?c.branches:c.type===2?c.branches.filter((b,i)=>i%5<2):c.branches.slice(0,9)});
 for(let i=0;i<70;i++){const a=rnd()*6.28,rad=.25+rnd()*1.25;fibres.push({x:Math.cos(a)*rad,y:Math.sin(a)*rad*.72,z:rnd()*10,ph:rnd()*6.28,w:.5+rnd()*1.6})}
 for(let i=0;i<260;i++){const a=rnd()*6.28,rad=.12+Math.pow(rnd(),.7)*1.35;vesicles.push({x:Math.cos(a)*rad,y:Math.sin(a)*rad*.74,z:rnd()*10,r:.5+rnd()*1.8,ph:rnd()*6.28,warm:rnd()<.04})}
 for(let i=0;i<18;i++)clouds.push({x:(rnd()-.5)*1.8,y:(rnd()-.5)*1.2,z:rnd()*10,r:90+rnd()*180,ph:rnd()*6.28});
@@ -110,7 +111,7 @@ function proj(p,t){
  let z=((p.z-cam*8.8)%10+10)%10;
  const swayX=Math.sin(cam*5.2)*.035,swayY=Math.cos(cam*4.1)*.025;
  const scale=1.18/(z+.30);
- return{x:W/2+(p.x+swayX)*W*.47*scale,y:H/2+(p.y+swayY)*H*.47*scale,scale,z};
+ p.sx=W/2+(p.x+swayX)*W*.47*scale;p.sy=H/2+(p.y+swayY)*H*.47*scale;p.scale=scale;p.zz=z;return p;
 }
 function fade(z){return Math.min(1,Math.max(0,(9-z)/5.2))*Math.min(1,z*2.2+.14)}
 function branch(x,y,a,len,w,alpha,depth,ph){
@@ -125,60 +126,64 @@ function branch(x,y,a,len,w,alpha,depth,ph){
  branch(ex,ey,a-.48,len*.58,w*.68,alpha*.62,depth-1,ph+1.7);
  branch(ex,ey,a+.42,len*.52,w*.62,alpha*.76,depth-1,ph+3.1);
 }
+let rafId=0;
 function draw(t){
+ rafId=0;
+ if(document.hidden)return;
  cam+=(target-cam)*.042;
  ctx.clearRect(0,0,W,H);ctx.lineCap='round';
  // soft tissue clouds
- clouds.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
-  const r=p.r*p.scale*.55,f=fade(p.z)*.10;
-  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+ clouds.forEach(p=>proj(p,t));clouds.sort((a,b)=>b.zz-a.zz);clouds.forEach(p=>{
+  const r=p.r*p.scale*.55,f=fade(p.zz)*.10;
+  const g=ctx.createRadialGradient(p.sx,p.sy,0,p.sx,p.sy,r);
   g.addColorStop(0,`rgba(56,150,210,${f})`);g.addColorStop(.55,`rgba(30,90,150,${f*.45})`);g.addColorStop(1,'rgba(20,60,110,0)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.sx,p.sy,r,0,7);ctx.fill();
  });
  // axon fibres: long curved strands crossing depth
- fibres.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
-  const f=fade(p.z),len=90*p.scale+40;
-  const a=Math.atan2(p.y-H/2,p.x-W/2)+Math.PI/2+Math.sin(p.ph)*.5;
-  ctx.beginPath();ctx.moveTo(p.x-Math.cos(a)*len,p.y-Math.sin(a)*len*.7);
-  ctx.quadraticCurveTo(p.x+Math.sin(p.ph+t*.0002)*24*p.scale,p.y,p.x+Math.cos(a)*len,p.y+Math.sin(a)*len*.7);
+ fibres.forEach(p=>proj(p,t));fibres.sort((a,b)=>b.zz-a.zz);fibres.forEach(p=>{
+  const f=fade(p.zz),len=90*p.scale+40;
+  const a=Math.atan2(p.sy-H/2,p.sx-W/2)+Math.PI/2+Math.sin(p.ph)*.5;
+  ctx.beginPath();ctx.moveTo(p.sx-Math.cos(a)*len,p.sy-Math.sin(a)*len*.7);
+  ctx.quadraticCurveTo(p.sx+Math.sin(p.ph+t*.0002)*24*p.scale,p.sy,p.sx+Math.cos(a)*len,p.sy+Math.sin(a)*len*.7);
   ctx.strokeStyle=`rgba(125,211,252,${.10*f})`;ctx.lineWidth=Math.max(.4,p.w*p.scale);ctx.stroke();
  });
  // vesicles / distant synapses
- vesicles.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(p=>{
-  const f=fade(p.z),r=Math.max(.45,p.r*p.scale*1.6),col=p.warm?'251,146,60':'56,189,248';
+ vesicles.forEach(p=>proj(p,t));vesicles.sort((a,b)=>b.zz-a.zz);vesicles.forEach(p=>{
+  const f=fade(p.zz),r=Math.max(.45,p.r*p.scale*1.6),col=p.warm?'251,146,60':'56,189,248';
   const pulse=.94+Math.sin(t*.0007+p.ph)*.06;
-  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4.2);
+  const g=ctx.createRadialGradient(p.sx,p.sy,0,p.sx,p.sy,r*4.2);
   g.addColorStop(0,`rgba(240,249,255,${.66*f*pulse})`);g.addColorStop(.28,`rgba(${col},${.26*f})`);g.addColorStop(1,`rgba(${col},0)`);
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*3.4,0,7);ctx.fill();
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.sx,p.sy,r*3.4,0,7);ctx.fill();
  });
  // neurons
- cells.map(p=>({...p,...proj(p,t)})).sort((a,b)=>b.z-a.z).forEach(c=>{
-  if(c.z>9)return;
-  const f=fade(c.z),r=c.r*c.scale*1.5;
-  const bl=c.type===0?c.branches.slice(0,7):c.type===1?c.branches:c.type===2?c.branches.filter((b,i)=>i%5<2):c.branches.slice(0,9);
+ cells.forEach(p=>proj(p,t));cells.sort((a,b)=>b.zz-a.zz);cells.forEach(c=>{
+  if(c.zz>9)return;
+  const f=fade(c.zz),r=c.r*c.scale*1.5;
+  const bl=c.visibleBranches;
   bl.forEach((b,i)=>{let ang=b.a+b.bend*.18,len=r*b.l*1.55;
    if(c.type===0&&i===0){ang=-Math.PI/2;len=r*3.4} // pyramidal apical dendrite
    if(c.type===2){ang=(i%2?0:Math.PI)+(b.bend*.22);len=r*2.5} // bipolar poles
    if(c.type===3){ang=-Math.PI/2+(i-4)*.34;len=r*(1.7+Math.abs(i-4)*.12)} // Purkinje fan
-   branch(c.x,c.y,ang,len,Math.max(.45,r*.045),.15*f,c.type===1?2:3,c.ph+b.a)});
+   branch(c.sx,c.sy,ang,len,Math.max(.45,r*.045),.15*f,c.type===1?2:3,c.ph+b.a)});
   const col=c.warm?'251,146,60':'56,189,248';
-  let g=ctx.createRadialGradient(c.x-r*.25,c.y-r*.3,0,c.x,c.y,r*2.7);
+  let g=ctx.createRadialGradient(c.sx-r*.25,c.sy-r*.3,0,c.sx,c.sy,r*2.7);
   g.addColorStop(0,`rgba(240,249,255,${.80*f})`);g.addColorStop(.3,`rgba(${col},${.34*f})`);g.addColorStop(1,`rgba(${col},0)`);
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(c.x,c.y,r*2.45,0,7);ctx.fill();
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(c.sx,c.sy,r*2.45,0,7);ctx.fill();
   // translucent irregular soma with membrane
   ctx.beginPath();
-  for(let i=0;i<=18;i++){const a=i/18*6.283,rr=r*(.74+Math.sin(a*3+c.ph)*.11+Math.sin(a*5-c.ph)*.05)*(c.type===0&&Math.sin(a)<0?1.28:1),xx=c.x+Math.cos(a)*rr*(c.type===2?1.45:c.type===1?.92:1.17),yy=c.y+Math.sin(a)*rr*(c.type===2?.58:c.type===3?.78:.87);i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}
+  for(let i=0;i<=18;i++){const a=i/18*6.283,rr=r*(.74+Math.sin(a*3+c.ph)*.11+Math.sin(a*5-c.ph)*.05)*(c.type===0&&Math.sin(a)<0?1.28:1),xx=c.sx+Math.cos(a)*rr*(c.type===2?1.45:c.type===1?.92:1.17),yy=c.sy+Math.sin(a)*rr*(c.type===2?.58:c.type===3?.78:.87);i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}
   ctx.closePath();
-  const sg=ctx.createRadialGradient(c.x-r*.35,c.y-r*.42,r*.08,c.x,c.y,r*1.15);
+  const sg=ctx.createRadialGradient(c.sx-r*.35,c.sy-r*.42,r*.08,c.sx,c.sy,r*1.15);
   sg.addColorStop(0,`rgba(248,253,255,${.94*f})`);sg.addColorStop(.48,`rgba(165,228,253,${.72*f})`);sg.addColorStop(1,`rgba(14,116,180,${.36*f})`);
   ctx.fillStyle=sg;ctx.fill();ctx.strokeStyle=`rgba(224,242,254,${.38*f})`;ctx.lineWidth=Math.max(.6,r*.025);ctx.stroke();
   // nucleus + nucleolus
-  ctx.fillStyle=`rgba(8,47,73,${.50*f})`;ctx.beginPath();ctx.ellipse(c.x-r*.1,c.y-r*.05,r*.30,r*.22,c.ph,0,7);ctx.fill();
-  ctx.fillStyle=`rgba(224,242,254,${.55*f})`;ctx.beginPath();ctx.arc(c.x-r*.16,c.y-r*.1,Math.max(1,r*.055),0,7);ctx.fill();
+  ctx.fillStyle=`rgba(8,47,73,${.50*f})`;ctx.beginPath();ctx.ellipse(c.sx-r*.1,c.sy-r*.05,r*.30,r*.22,c.ph,0,7);ctx.fill();
+  ctx.fillStyle=`rgba(224,242,254,${.55*f})`;ctx.beginPath();ctx.arc(c.sx-r*.16,c.sy-r*.1,Math.max(1,r*.055),0,7);ctx.fill();
  });
- requestAnimationFrame(draw);
+ if(!reducedMotion)rafId=requestAnimationFrame(draw);
 }
-requestAnimationFrame(draw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(rafId);rafId=0}else if(!reducedMotion&&!rafId)rafId=requestAnimationFrame(draw)});
+rafId=requestAnimationFrame(draw);
 
   })();
 

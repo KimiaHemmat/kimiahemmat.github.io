@@ -1086,10 +1086,10 @@ html,body{overflow-anchor:none}
 .technical-skill-head{width:100%;display:grid;grid-template-columns:32px 1fr 18px;align-items:center;padding:19px 4px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;font:inherit;font-size:1rem;font-weight:680}
 .technical-skill-head small{color:var(--accent);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em}
 .technical-skill-head i{color:var(--accent);font-style:normal;text-align:right;transition:transform .25s}
-.technical-skill.open{background:linear-gradient(90deg,rgba(14,165,233,.08),transparent 75%)}
+.technical-skill.open .technical-skill-body p{margin-bottom:20px}.technical-skill.open{background:linear-gradient(90deg,rgba(14,165,233,.08),transparent 75%)}
 .technical-skill.open .technical-skill-head i{transform:rotate(45deg)}
-.technical-skill-body{display:none}
-.technical-skill.open .technical-skill-body{display:block}
-.technical-skill-body p{margin:0 4px 20px 36px;color:var(--muted);line-height:1.75;font-size:.88rem}
+.technical-skill-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.technical-skill.open .technical-skill-body{grid-template-rows:1fr;opacity:1}
+.technical-skill-body p{overflow:hidden;margin:0 4px 0 36px;transition:margin .45s cubic-bezier(.22,1,.36,1);color:var(--muted);line-height:1.75;font-size:.88rem}
 @media(max-width:760px){.technical-skills{grid-template-columns:1fr}.technical-skill:nth-last-child(2){border-bottom:0}}
 @media(prefers-reduced-motion:reduce){.technical-skill-body,.technical-skill-head i{transition:none}}

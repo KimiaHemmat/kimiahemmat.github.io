@@ -985,13 +985,16 @@ rafId=requestAnimationFrame(draw);
     var head = skill.querySelector('.technical-skill-head');
     if (!head) return;
     head.addEventListener('click', function () {
+      var wasOpen = skill.classList.contains('open');
       technicalSkills.forEach(function (other) {
         other.classList.remove('open');
         var otherHead = other.querySelector('.technical-skill-head');
         if (otherHead) otherHead.setAttribute('aria-expanded', 'false');
       });
-      skill.classList.add('open');
-      head.setAttribute('aria-expanded', 'true');
+      if (!wasOpen) {
+        skill.classList.add('open');
+        head.setAttribute('aria-expanded', 'true');
+      }
     });
   });
   /* Optional background music.

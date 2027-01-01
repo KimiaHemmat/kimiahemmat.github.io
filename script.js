@@ -978,6 +978,22 @@ rafId=requestAnimationFrame(draw);
       }, reducedMotion ? 0 : 230);
     });
   });
+
+  /* Technical skills accordion. */
+  var technicalSkills = document.querySelectorAll('.technical-skill');
+  technicalSkills.forEach(function (skill) {
+    var head = skill.querySelector('.technical-skill-head');
+    if (!head) return;
+    head.addEventListener('click', function () {
+      technicalSkills.forEach(function (other) {
+        other.classList.remove('open');
+        var otherHead = other.querySelector('.technical-skill-head');
+        if (otherHead) otherHead.setAttribute('aria-expanded', 'false');
+      });
+      skill.classList.add('open');
+      head.setAttribute('aria-expanded', 'true');
+    });
+  });
   /* Optional background music.
      To add another YouTube track later, copy its video ID from the URL
      (the part after watch?v=) and add it to this list, for example:
